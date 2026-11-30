@@ -17,8 +17,8 @@
 ```text
 状态：🟡 学习中
 阶段：Phase 2 / Tool Calling 与 Agent Loop
-当前节点：Node 026 - 第一次完整 Tool Call（准备学习）
-当前笔记：025-1「Tool Dispatcher 到底是什么？」理论阅读和最小本地实验已完成
+当前节点：Node 027 - 多个 Tools（准备学习）
+当前笔记：026-1「第一次完整 Tool Call」理论学习和真实 API 实验已完成
 
 主项目：projects/agent-learning-lab
 项目状态：继续作为长期 Agent 实验项目；下一阶段使用 Java 实现 Tool Calling
@@ -62,8 +62,9 @@ API 风格：OpenAI-compatible
 - ✅ Node 023：Tool Definition（理论阅读完成）
 - ✅ Node 024：参数 Schema（理论阅读完成）
 - ✅ Node 025：Tool Dispatcher（理论阅读、最小实现与本地实验完成）
-- 🟡 Node 026：第一次完整 Tool Call（准备学习）
-- ⬜ Node 027～041：待学习
+- ✅ Node 026：第一次完整 Tool Call（理论学习和真实 API 实验完成）
+- 🟡 Node 027：多个 Tools（准备学习）
+- ⬜ Node 028～041：待学习
 - ⬜ Node 042：Tool Agent 项目（Campaign Assistant V1）
 
 > Phase 1 为阶段性收尾：Node 021 的核心项目实践已完成，但固定 Case / 回归验证主动跳过。当前进入 Phase 2；后续完整节点请查看 roadmap。
@@ -71,6 +72,19 @@ API 风格：OpenAI-compatible
 ---
 
 ## 当前实践
+
+### Node 026：第一次完整 Tool Call
+
+- ✅ 新增 `FullToolCallDemo`，使用 Java 21、JDK `HttpClient`、FastJSON2 和百炼 OpenAI-compatible Chat Completions API 跑通单工具完整闭环
+- ✅ Case A：用户查询 campaign 123，第一次请求返回 HTTP 200、`finish_reason=tool_calls`、`queryCampaign` 和 `{"campaignId": 123}`；Java 返回 `campaignId=123, status=ACTIVE`，第二次消息顺序为 `[user, assistant, tool]`，第二次请求返回 HTTP 200、`finish_reason=stop` 和 ACTIVE 最终回答
+  - 第一次 Token 为 304 / 28 / 332，第二次 Token 为 360 / 17 / 377
+- ✅ Case B：保持用户问题和模型 Tool Call 不变，只把 Java Tool Result 改为 `status=PAUSED`，最终回答随之变为 PAUSED，确认最终回答使用了 Tool Result
+  - 第一次 Token 为 304 / 28 / 332，第二次 Token 为 361 / 19 / 380
+- ✅ Case C：把用户问题改为 campaign 456，模型生成 `{"campaignId": 456}`，Java 执行结果和最终回答均使用 campaign 456
+  - 第一次 Token 为 304 / 28 / 332，第二次 Token 为 360 / 17 / 377
+- ✅ 实验后已恢复标准场景 `campaign 123 + status=ACTIVE`，Maven 编译通过
+- ⬜ 本次未记录耗时；每个 Case 只调用一次，不能据此判断 Token 或耗时规律
+- ⬜ 工具结果仍是本地固定模拟数据，未接数据库；多工具、Tool Error、权限、Human Approval、幂等性和 Agent Loop 留待后续节点
 
 ### Node 021：Smart Text Analyzer 阶段项目归档
 
@@ -145,9 +159,9 @@ API 风格：OpenAI-compatible
 
 ## 下一步
 
-> **Node 026：第一次完整 Tool Call（准备学习）**
+> **Node 027：多个 Tools（准备学习）**
 
-沿用 `queryCampaign`，串起发送工具定义、读取模型返回的 Tool Call、执行 Java 工具、回传 Tool Result 和生成最终回答。
+在完整单工具闭环上增加 `queryBudget` 等工具，观察模型如何根据 Name、Description 和用户问题选择不同 Tool。
 
 ---
 
@@ -159,6 +173,8 @@ API 风格：OpenAI-compatible
   - 单工具版本中，`queryCampaign` 收到 `{"campaignId": 123}` 后输出 `campaignId=123, status=ACTIVE`。参数为 `{}` 时抛出 `IllegalArgumentException: 缺少参数：campaignId`，工具名为 `unknownTool` 时抛出 `IllegalArgumentException: 未知工具：unknownTool`
   - 加入 `queryBudget` 后，同一份参数在 IDEA 分别跑通两个工具。`queryCampaign` 输出 `campaignId=123, status=ACTIVE`，`queryBudget` 输出 `campaignId=123, dailyBudget=100.00`
   - 缺参和未知工具的日志来自加入第二个工具前的版本。真实模型 API 与结果回传尚未验证，自测尚未确认
+- 已学习 026-1 并完成 `FullToolCallDemo`。真实模型返回 `tool_calls`，Java 解析并执行 `queryCampaign`，再以 `role=tool` 回传结果，第二次模型请求生成最终回答
+- Case A、修改 Tool Result 的 Case B 和修改 campaignId 的 Case C 均通过。实验后代码恢复为 `campaign 123 + status=ACTIVE`，当前进入 Node 027「多个 Tools」准备阶段
 
 ### 2026-11-19
 
