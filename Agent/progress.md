@@ -17,8 +17,8 @@
 ```text
 状态：🟡 学习中
 阶段：Phase 2 / Tool Calling 与 Agent Loop
-当前节点：Node 025 - Tool Dispatcher（准备学习）
-当前笔记：024-1「Tool 参数 Schema 到底是什么？」理论阅读已完成
+当前节点：Node 026 - 第一次完整 Tool Call（准备学习）
+当前笔记：025-1「Tool Dispatcher 到底是什么？」理论阅读和最小本地实验已完成
 
 主项目：projects/agent-learning-lab
 项目状态：继续作为长期 Agent 实验项目；下一阶段使用 Java 实现 Tool Calling
@@ -61,8 +61,9 @@ API 风格：OpenAI-compatible
 - ✅ Node 022：Tool Calling 是什么（理论阅读完成）
 - ✅ Node 023：Tool Definition（理论阅读完成）
 - ✅ Node 024：参数 Schema（理论阅读完成）
-- 🟡 Node 025：Tool Dispatcher（准备学习）
-- ⬜ Node 026～041：待学习
+- ✅ Node 025：Tool Dispatcher（理论阅读、最小实现与本地实验完成）
+- 🟡 Node 026：第一次完整 Tool Call（准备学习）
+- ⬜ Node 027～041：待学习
 - ⬜ Node 042：Tool Agent 项目（Campaign Assistant V1）
 
 > Phase 1 为阶段性收尾：Node 021 的核心项目实践已完成，但固定 Case / 回归验证主动跳过。当前进入 Phase 2；后续完整节点请查看 roadmap。
@@ -144,13 +145,20 @@ API 风格：OpenAI-compatible
 
 ## 下一步
 
-> **Node 025：Tool Dispatcher（准备学习）**
+> **Node 026：第一次完整 Tool Call（准备学习）**
 
-沿用 `queryCampaign` 示例，学习 Java 应用如何根据 Tool Call 中的工具名称找到并执行对应方法。
+沿用 `queryCampaign`，串起发送工具定义、读取模型返回的 Tool Call、执行 Java 工具、回传 Tool Result 和生成最终回答。
 
 ---
 
 ## 最近进度
+
+### 2026-11-30
+
+- 已确认读完 025-1「Tool Dispatcher 到底是什么？」。新增 `ToolDispatcherDemo`，用模拟 Tool Call 验证 Java `switch` 分发
+  - 单工具版本中，`queryCampaign` 收到 `{"campaignId": 123}` 后输出 `campaignId=123, status=ACTIVE`。参数为 `{}` 时抛出 `IllegalArgumentException: 缺少参数：campaignId`，工具名为 `unknownTool` 时抛出 `IllegalArgumentException: 未知工具：unknownTool`
+  - 加入 `queryBudget` 后，同一份参数在 IDEA 分别跑通两个工具。`queryCampaign` 输出 `campaignId=123, status=ACTIVE`，`queryBudget` 输出 `campaignId=123, dailyBudget=100.00`
+  - 缺参和未知工具的日志来自加入第二个工具前的版本。真实模型 API 与结果回传尚未验证，自测尚未确认
 
 ### 2026-11-19
 
