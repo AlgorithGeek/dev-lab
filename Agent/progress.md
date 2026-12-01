@@ -17,8 +17,8 @@
 ```text
 状态：🟡 学习中
 阶段：Phase 2 / Tool Calling 与 Agent Loop
-当前节点：Node 029 - Tool 参数校验（准备学习）
-当前笔记：028-1「Tool Description 到底应该怎么设计？」理论学习和对比实验已完成
+当前节点：Node 031 - Tool Result 设计（准备学习）
+当前笔记：029-1「Tool 参数校验到底应该怎么做？」与 030-1「Tool Error 到底应该怎么处理？」理论学习和本地实验已完成
 
 主项目：projects/agent-learning-lab
 项目状态：继续作为长期 Agent 实验项目；下一阶段使用 Java 实现 Tool Calling
@@ -65,8 +65,10 @@ API 风格：OpenAI-compatible
 - ✅ Node 026：第一次完整 Tool Call（理论学习和真实 API 实验完成）
 - ✅ Node 027：多个 Tools（理论学习和真实 API 实验完成）
 - ✅ Node 028：Tool Description 设计（理论学习和对比实验完成）
-- 🟡 Node 029：Tool 参数校验（准备学习）
-- ⬜ Node 030～041：待学习
+- ✅ Node 029：Tool 参数校验（理论学习和本地实验完成）
+- ✅ Node 030：Tool Error（理论学习和本地实验完成）
+- 🟡 Node 031：Tool Result 设计（准备学习）
+- ⬜ Node 032～041：待学习
 - ⬜ Node 042：Tool Agent 项目（Campaign Assistant V1）
 
 > Phase 1 为阶段性收尾：Node 021 的核心项目实践已完成，但固定 Case / 回归验证主动跳过。当前进入 Phase 2；后续完整节点请查看 roadmap。
@@ -74,6 +76,23 @@ API 风格：OpenAI-compatible
 ---
 
 ## 当前实践
+
+### Node 030：Tool Error
+
+- ✅ 新增 `ToolErrorDemo`，使用固定 campaignId 模拟成功、Not Found、Unavailable 和 Timeout
+- ✅ `123` 返回 `success=true` 与 `campaignId=123, status=ACTIVE`
+- ✅ `404` 归一化为 `NOT_FOUND / retryable=false`，`500` 归一化为 `UNAVAILABLE / retryable=true`，`504` 归一化为 `TIMEOUT / retryable=true`
+- ✅ 使用 `ToolExecutionResult` 统一表达成功与失败，并将内部异常映射为对模型安全的错误消息
+- ⬜ `retryable` 只记录恢复可能性，本节未实现自动 Retry，也未把 Tool Error Result 回传模型
+- ⬜ 错误均为本地固定模拟，未验证真实数据库、下游 API、网络超时或写操作执行状态不确定场景
+
+### Node 029：Tool 参数校验
+
+- ✅ 新增 `ToolValidationDemo`，本地验证缺参、类型错误、范围错误、正常参数和业务对象不存在五个 Case
+- ✅ `{}`、字符串 ID 和负数 ID 分别在执行 Tool 前得到明确 Validation Error
+- ✅ `campaignId=123` 通过校验并执行 Tool，`campaignId=456` 通过结构、类型和范围校验后在 Business Validation 阶段判定对象不存在
+- ✅ 明确 Tool Schema 约束模型应该怎样生成参数，Runtime Validation 决定实际参数能否执行，Business Validation 继续检查业务对象与规则
+- ⬜ 使用固定 JSON 和本地 `campaignExists()` 模拟，未调用模型、数据库或权限服务
 
 ### Node 028：Tool Description 设计
 
@@ -187,9 +206,9 @@ API 风格：OpenAI-compatible
 
 ## 下一步
 
-> **Node 029：Tool 参数校验（准备学习）**
+> **Node 031：Tool Result 设计（准备学习）**
 
-在模型选对 Tool 后继续校验 arguments，区分缺少参数、类型错误、范围错误和业务对象不存在等失败，并明确 Schema 与 Runtime Validation 的边界。
+在 Tool 成功或失败后设计适合模型消费的结构化结果，控制字段、数据量和 Token 成本，避免把完整数据库对象或内部错误细节直接塞进上下文。
 
 ---
 
@@ -201,6 +220,8 @@ API 风格：OpenAI-compatible
 - 状态、预算、修改 campaignId 和无关问题四个真实 Case 均符合预期。实验后恢复标准场景并通过 Maven 编译，当前进入 Node 028「Tool Description 设计」准备阶段
 - 已学习 028-1，并新增 `ToolDescriptionDemo`。CLEAR / VAGUE 各四个真实 Tool Selection Case 均为 `4 / 4`，本次未观察到选择差异
 - CLEAR 每组平均多 `64` 个 Prompt Token。实验未弱化 Tool Name，也未重复完整 Tool Calling 闭环，当前进入 Node 029「Tool 参数校验」准备阶段
+- 已学习 029-1 和 030-1，并分别新增 `ToolValidationDemo` 与 `ToolErrorDemo`。参数校验五个 Case、Tool Error 四个 Case 均通过本地验证
+- 两节均未调用模型或外部基础设施，也未实现自动 Retry。当前进入 Node 031「Tool Result 设计」准备阶段
 
 ### 2026-11-30
 
