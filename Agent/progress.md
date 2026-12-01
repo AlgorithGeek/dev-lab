@@ -17,8 +17,8 @@
 ```text
 状态：🟡 学习中
 阶段：Phase 2 / Tool Calling 与 Agent Loop
-当前节点：Node 027 - 多个 Tools（准备学习）
-当前笔记：026-1「第一次完整 Tool Call」理论学习和真实 API 实验已完成
+当前节点：Node 028 - Tool Description 设计（准备学习）
+当前笔记：027-1「多个 Tools 到底怎么工作？」理论学习和真实 API 实验已完成
 
 主项目：projects/agent-learning-lab
 项目状态：继续作为长期 Agent 实验项目；下一阶段使用 Java 实现 Tool Calling
@@ -63,8 +63,9 @@ API 风格：OpenAI-compatible
 - ✅ Node 024：参数 Schema（理论阅读完成）
 - ✅ Node 025：Tool Dispatcher（理论阅读、最小实现与本地实验完成）
 - ✅ Node 026：第一次完整 Tool Call（理论学习和真实 API 实验完成）
-- 🟡 Node 027：多个 Tools（准备学习）
-- ⬜ Node 028～041：待学习
+- ✅ Node 027：多个 Tools（理论学习和真实 API 实验完成）
+- 🟡 Node 028：Tool Description 设计（准备学习）
+- ⬜ Node 029～041：待学习
 - ⬜ Node 042：Tool Agent 项目（Campaign Assistant V1）
 
 > Phase 1 为阶段性收尾：Node 021 的核心项目实践已完成，但固定 Case / 回归验证主动跳过。当前进入 Phase 2；后续完整节点请查看 roadmap。
@@ -72,6 +73,21 @@ API 风格：OpenAI-compatible
 ---
 
 ## 当前实践
+
+### Node 027：多个 Tools
+
+- ✅ 新增 `MultipleToolsDemo`，同时向模型暴露 `queryCampaign` 和 `queryBudget`，并在 Dispatcher 中接入对应 Java 方法
+- ✅ Case A：状态问题选择 `queryCampaign`，参数为 `{"campaignId": 123}`，Tool Result 为 `status=ACTIVE`，最终回答状态为 ACTIVE
+  - 第一次 Token 为 384 / 28 / 412，第二次 Token 为 440 / 16 / 456
+- ✅ Case B：预算问题选择 `queryBudget`，参数为 `{"campaignId": 123}`，Tool Result 为 `dailyBudget=100.00`，最终回答预算为 100.00
+  - 第一次 Token 为 384 / 28 / 412，第二次 Token 为 446 / 18 / 464
+- ✅ Case C：campaign 456 的预算问题继续选择 `queryBudget`，模型提取 `campaignId=456`，Java 方法、Tool Result 和最终回答均使用 456
+  - 第一次 Token 为 384 / 28 / 412，第二次 Token 为 446 / 18 / 464
+- ✅ Case D：ArrayList 与 LinkedList 问题没有返回 `tool_calls`，第一次响应以 `finish_reason=stop` 直接回答；程序未执行 Dispatcher，也未发送第二次请求
+  - 本次唯一请求 Token 为 383 / 580 / 963
+- ✅ 实验后已恢复标准场景 `campaign 123 当前状态`，Maven 编译通过
+- ⬜ 每个 Case 只调用一次，不能据此判断 Tool Selection 稳定性或 Token 规律；工具结果仍是本地固定模拟数据
+- ⬜ 当前只处理零个或一个 Tool Call，并行 Tool Call、复杂 Description 对比、Tool Error 和 Agent Loop 留待后续节点
 
 ### Node 026：第一次完整 Tool Call
 
@@ -159,13 +175,18 @@ API 风格：OpenAI-compatible
 
 ## 下一步
 
-> **Node 027：多个 Tools（准备学习）**
+> **Node 028：Tool Description 设计（准备学习）**
 
-在完整单工具闭环上增加 `queryBudget` 等工具，观察模型如何根据 Name、Description 和用户问题选择不同 Tool。
+在多工具选择实验上对比清晰与模糊的 Tool Description，观察描述如何影响模型选择，并明确 Name、Description 与参数 Schema 的职责边界。
 
 ---
 
 ## 最近进度
+
+### 2026-12-01
+
+- 已学习 027-1，并新增 `MultipleToolsDemo`，完成两个 Tool Definition、两个 Dispatcher 分支和 Direct Answer Path
+- 状态、预算、修改 campaignId 和无关问题四个真实 Case 均符合预期。实验后恢复标准场景并通过 Maven 编译，当前进入 Node 028「Tool Description 设计」准备阶段
 
 ### 2026-11-30
 
