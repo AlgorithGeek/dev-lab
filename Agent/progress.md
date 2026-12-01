@@ -17,8 +17,8 @@
 ```text
 状态：🟡 学习中
 阶段：Phase 2 / Tool Calling 与 Agent Loop
-当前节点：Node 028 - Tool Description 设计（准备学习）
-当前笔记：027-1「多个 Tools 到底怎么工作？」理论学习和真实 API 实验已完成
+当前节点：Node 029 - Tool 参数校验（准备学习）
+当前笔记：028-1「Tool Description 到底应该怎么设计？」理论学习和对比实验已完成
 
 主项目：projects/agent-learning-lab
 项目状态：继续作为长期 Agent 实验项目；下一阶段使用 Java 实现 Tool Calling
@@ -64,8 +64,9 @@ API 风格：OpenAI-compatible
 - ✅ Node 025：Tool Dispatcher（理论阅读、最小实现与本地实验完成）
 - ✅ Node 026：第一次完整 Tool Call（理论学习和真实 API 实验完成）
 - ✅ Node 027：多个 Tools（理论学习和真实 API 实验完成）
-- 🟡 Node 028：Tool Description 设计（准备学习）
-- ⬜ Node 029～041：待学习
+- ✅ Node 028：Tool Description 设计（理论学习和对比实验完成）
+- 🟡 Node 029：Tool 参数校验（准备学习）
+- ⬜ Node 030～041：待学习
 - ⬜ Node 042：Tool Agent 项目（Campaign Assistant V1）
 
 > Phase 1 为阶段性收尾：Node 021 的核心项目实践已完成，但固定 Case / 回归验证主动跳过。当前进入 Phase 2；后续完整节点请查看 roadmap。
@@ -73,6 +74,17 @@ API 风格：OpenAI-compatible
 ---
 
 ## 当前实践
+
+### Node 028：Tool Description 设计
+
+- ✅ 新增 `ToolDescriptionDemo`，保持 Tool Name、Parameters Schema、模型和四个固定问题不变，只对比 CLEAR / VAGUE 两组 Description
+- ✅ CLEAR 四个 Case 全部选择正确，Prompt / Completion / Total Token 分别为 `440 / 28 / 468`、`442 / 28 / 470`、`440 / 28 / 468`、`441 / 28 / 469`
+- ✅ VAGUE 四个 Case 全部选择正确，Prompt / Completion / Total Token 分别为 `376 / 28 / 404`、`378 / 28 / 406`、`376 / 28 / 404`、`377 / 28 / 405`
+- ✅ 两组 Tool Selection 均为 `4 / 4`。本次未观察到 Description 清晰度导致的选择差异，可能因为 Tool Name 语义明确、问题直接且只有两个候选 Tool
+- ✅ CLEAR 四组 Prompt Token 合计比 VAGUE 多 `256`，平均每组多 `64`。本实验只记录输入变化，不将其直接解释为固定费用差异
+- ⏭️ 按最小实验范围跳过弱化 Tool Name，不为了制造差异同时改变第二个变量
+- ⬜ 每个 Case 只调用一次，不能据此判断 Tool Selection 稳定性，也不能得出 Description 不重要的结论
+- ⬜ 本实验只观察第一次模型响应，未重复执行已在 Node 026、027 验证过的 Dispatcher、Tool Result 回传和第二次模型请求
 
 ### Node 027：多个 Tools
 
@@ -175,9 +187,9 @@ API 风格：OpenAI-compatible
 
 ## 下一步
 
-> **Node 028：Tool Description 设计（准备学习）**
+> **Node 029：Tool 参数校验（准备学习）**
 
-在多工具选择实验上对比清晰与模糊的 Tool Description，观察描述如何影响模型选择，并明确 Name、Description 与参数 Schema 的职责边界。
+在模型选对 Tool 后继续校验 arguments，区分缺少参数、类型错误、范围错误和业务对象不存在等失败，并明确 Schema 与 Runtime Validation 的边界。
 
 ---
 
@@ -187,6 +199,8 @@ API 风格：OpenAI-compatible
 
 - 已学习 027-1，并新增 `MultipleToolsDemo`，完成两个 Tool Definition、两个 Dispatcher 分支和 Direct Answer Path
 - 状态、预算、修改 campaignId 和无关问题四个真实 Case 均符合预期。实验后恢复标准场景并通过 Maven 编译，当前进入 Node 028「Tool Description 设计」准备阶段
+- 已学习 028-1，并新增 `ToolDescriptionDemo`。CLEAR / VAGUE 各四个真实 Tool Selection Case 均为 `4 / 4`，本次未观察到选择差异
+- CLEAR 每组平均多 `64` 个 Prompt Token。实验未弱化 Tool Name，也未重复完整 Tool Calling 闭环，当前进入 Node 029「Tool 参数校验」准备阶段
 
 ### 2026-11-30
 
