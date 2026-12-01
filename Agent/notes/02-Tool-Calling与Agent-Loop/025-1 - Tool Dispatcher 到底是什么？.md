@@ -3582,11 +3582,11 @@ Application 负责决定如何执行
 
 ## 学习记录
 
-- 理论阅读日期：待填写
-- 最小 Dispatcher Demo：待完成
-- Unknown Tool 实验：待完成
-- 缺少参数实验：待完成
-- 第二个 Tool 实验：待完成
-- 自测情况：待填写
-- 尚未理解的问题：待填写
-- 是否达到完成标准：待确认
+- 理论阅读日期：2026-11-30
+- 最小 Dispatcher Demo：已完成，`queryCampaign` 收到 `{"campaignId":123}` 后返回 `campaignId=123, status=ACTIVE`
+- Unknown Tool 实验：已完成，`unknownTool` 抛出 `IllegalArgumentException: 未知工具：unknownTool`
+- 缺少参数实验：已完成，参数 `{}` 抛出 `IllegalArgumentException: 缺少参数：campaignId`
+- 第二个 Tool 实验：已完成，加入 `queryBudget` 后返回 `campaignId=123, dailyBudget=100.00`
+- 自测情况：未单独进行逐题口述自测，后续 Node 026 已将同一 Dispatcher 接到真实模型 Tool Call
+- 尚未理解的问题：当前没有遗留问题
+- 是否达到完成标准：是，已理解 Dispatcher 是 Application 控制的 Tool Name 到 Java Method 映射层

@@ -1851,53 +1851,59 @@ Dispatcher
 ### 实验代码
 
 - 文件：`projects/agent-learning-lab/src/main/java/com/avexvertex/agent/MultipleToolsDemo.java`
-- 是否完成：待填写
-- 是否编译通过：待填写
+- 是否完成：是
+- 是否编译通过：是，实验结束并恢复标准场景后 Maven 编译通过
 
 ### Case A：状态查询
 
 - 用户问题：`帮我查询 campaign 123 的当前状态。`
 - Available Tools：`queryCampaign`, `queryBudget`
-- Selected Tool：待填写
-- Raw Arguments：待填写
-- Parsed campaignId：待填写
-- Tool Result：待填写
-- Final Answer：待填写
-- 是否选择正确：待确认
+- Selected Tool：`queryCampaign`
+- Raw Arguments：`{"campaignId": 123}`
+- Parsed campaignId：`123`
+- Tool Result：`campaignId=123, status=ACTIVE`
+- Final Answer：`Campaign 123 的当前状态为 **ACTIVE**（活跃）。`
+- 是否选择正确：是
+- Token Usage：第一次为 `384 / 28 / 412`，第二次为 `440 / 16 / 456`
 
 ### Case B：预算查询
 
 - 用户问题：`帮我查询 campaign 123 的每日预算。`
 - Available Tools：`queryCampaign`, `queryBudget`
-- Selected Tool：待填写
-- Raw Arguments：待填写
-- Parsed campaignId：待填写
-- Tool Result：待填写
-- Final Answer：待填写
-- 是否选择正确：待确认
+- Selected Tool：`queryBudget`
+- Raw Arguments：`{"campaignId": 123}`
+- Parsed campaignId：`123`
+- Tool Result：`campaignId=123, dailyBudget=100.00`
+- Final Answer：`Campaign 123 的每日预算为 100.00。`
+- 是否选择正确：是
+- Token Usage：第一次为 `384 / 28 / 412`，第二次为 `446 / 18 / 464`
 
 ### Case C：修改 campaignId
 
 - 用户问题：`帮我查询 campaign 456 的每日预算。`
-- Selected Tool：待填写
-- Raw Arguments：待填写
-- Parsed campaignId：待填写
-- Tool Result：待填写
-- Final Answer：待填写
-- 是否选择正确：待确认
+- Selected Tool：`queryBudget`
+- Raw Arguments：`{"campaignId": 456}`
+- Parsed campaignId：`456`
+- Tool Result：`campaignId=456, dailyBudget=100.00`
+- Final Answer：`Campaign 456 的每日预算为 100.00。`
+- 是否选择正确：是
+- Token Usage：第一次为 `384 / 28 / 412`，第二次为 `446 / 18 / 464`
 
 ### Case D：无关问题
 
 - 用户问题：`Java 中 ArrayList 和 LinkedList 有什么区别？`
-- 是否返回 Tool Call：待填写
-- Direct Answer：待填写
-- 是否符合预期：待确认
+- 是否返回 Tool Call：否
+- Direct Answer：模型直接比较了两者的底层结构、访问与插入删除复杂度、内存开销和适用场景，并建议多数场景优先使用 `ArrayList`
+- finish_reason：`stop`
+- Token Usage：唯一一次请求为 `383 / 580 / 963`
+- 是否符合预期：是，程序未执行 Dispatcher，也未发送第二次请求
 
 ### 学习记录
 
-- 理论阅读日期：待填写
-- 多 Tool 实验是否完成：待确认
-- Tool Selection 是否符合预期：待确认
-- 自测情况：待填写
-- 尚未理解的问题：待填写
-- 是否达到完成标准：待确认
+- 理论阅读日期：2026-12-01
+- 多 Tool 实验是否完成：是
+- Tool Selection 是否符合预期：是，状态问题选择 `queryCampaign`，预算问题选择 `queryBudget`，无关问题不调用 Tool
+- 自测情况：未单独进行逐题口述自测，已通过四个真实 Case 和 Tool Selection、Tool Dispatch、Direct Answer Path 的问答确认理解
+- 尚未理解的问题：当前没有遗留问题
+- 是否达到完成标准：是
+- 实验边界：每个 Case 只调用一次，不能据此判断 Tool Selection 稳定性或 Token 规律。当前只处理零个或一个 Tool Call，未覆盖并行 Tool Call

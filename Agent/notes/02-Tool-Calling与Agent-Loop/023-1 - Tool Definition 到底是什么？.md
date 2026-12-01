@@ -2080,7 +2080,7 @@ Node 026：第一次完整 Tool Call
 
 ## 学习记录
 
-- 理论阅读日期：待填写
-- 自测情况：待填写
-- 尚未理解的问题：待填写
-- 是否达到完成标准：待确认
+- 理论阅读日期：2026-11-19
+- 自测情况：未单独进行逐题口述自测，后续在 `FullToolCallDemo` 和 `MultipleToolsDemo` 中实际构造并发送 Tool Definition
+- 尚未理解的问题：当前没有遗留问题
+- 是否达到完成标准：是，已能区分 Tool Definition、Tool Call 和 Java Method，并理解 Name、Description、Parameters 与 Schema 的职责

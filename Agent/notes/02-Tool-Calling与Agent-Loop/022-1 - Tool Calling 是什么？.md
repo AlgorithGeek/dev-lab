@@ -700,8 +700,8 @@ Tool Calling 和 Agent Loop 是什么关系？为什么 Tool Calling 不等于 A
 
 ## 学习记录
 
-- 理论阅读日期：待填写
-- 自测情况：待填写
-- 尚未理解的问题：待填写
-- 是否达到完成标准：待确认
+- 理论阅读日期：2026-11-19
+- 自测情况：未单独进行逐题口述自测，后续通过 Dispatcher、完整 Tool Call 和多 Tool 实验继续验证理解
+- 尚未理解的问题：当前没有遗留问题
+- 是否达到完成标准：是，已能区分模型提出 Tool Call 与 Application 执行 Java Tool，并能说明 Tool Result 回传和 Agent Loop 的边界
 

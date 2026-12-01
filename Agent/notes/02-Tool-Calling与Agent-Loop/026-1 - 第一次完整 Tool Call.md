@@ -2336,6 +2336,8 @@ queryCampaign
 
 # 六十五、实验记录模板
 
+> 本节保留实验前使用的记录格式示例，真实运行结果已填写在文末“实验记录”中。
+
 ## Case A：第一次完整 Tool Call
 
 用户问题：
@@ -2788,47 +2790,52 @@ LLM 再根据真实结果回答
 ### 实验代码
 
 - 文件：`projects/agent-learning-lab/src/main/java/com/avexvertex/agent/FullToolCallDemo.java`
-- 是否完成：待填写
-- 是否编译通过：待填写
+- 是否完成：是
+- 是否编译通过：是，实验结束并恢复标准场景后 Maven 编译通过
 
 ### Case A：第一次完整 Tool Call
 
 - 用户问题：`帮我查询 campaign 123 的当前状态。`
-- 第一次 HTTP Status：待填写
-- 第一次 Model：待填写
-- 第一次 finish_reason：待填写
-- Tool Call ID：待填写
-- Tool Name：待填写
-- Raw Arguments：待填写
-- Parsed campaignId：待填写
-- Java Tool Result：待填写
-- 第二次 messages role 顺序：待填写
-- 第二次 HTTP Status：待填写
-- 第二次 Model：待填写
-- 第二次 finish_reason：待填写
-- Final Answer：待填写
-- First Token Usage：待填写
-- Second Token Usage：待填写
+- 第一次 HTTP Status：`200`
+- 第一次 Model：`qwen3.8-max`
+- 第一次 finish_reason：`tool_calls`
+- Tool Call ID：`call_7fb96644a59e4c5cb5249f8a`
+- Tool Name：`queryCampaign`
+- Raw Arguments：`{"campaignId": 123}`
+- Parsed campaignId：`123`
+- Java Tool Result：`campaignId=123, status=ACTIVE`
+- 第二次 messages role 顺序：`["user","assistant","tool"]`
+- 第二次 HTTP Status：`200`
+- 第二次 Model：`qwen3.8-max`
+- 第二次 finish_reason：`stop`
+- Final Answer：`广告系列 123 的当前状态为 **ACTIVE**（活跃）。`
+- First Token Usage：Prompt / Completion / Total = `304 / 28 / 332`
+- Second Token Usage：Prompt / Completion / Total = `360 / 17 / 377`
 
 ### Case B：修改 Tool Result
 
-- Tool Result A：待填写
-- Final Answer A：待填写
-- Tool Result B：待填写
-- Final Answer B：待填写
-- 是否确认最终回答随 Tool Result 改变：待确认
+- Tool Result A：`campaignId=123, status=ACTIVE`
+- Final Answer A：`广告系列 123 的当前状态为 **ACTIVE**（活跃）。`
+- Tool Result B：`campaignId=123, status=PAUSED`
+- Final Answer B：`广告系列 123 的当前状态为 **PAUSED**（已暂停）。`
+- 是否确认最终回答随 Tool Result 改变：是
+- Token Usage：第一次为 `304 / 28 / 332`，第二次为 `361 / 19 / 380`
 
 ### Case C：修改 campaignId
 
-- 用户问题：待填写
-- 模型 Raw Arguments：待填写
-- Parsed campaignId：待填写
-- 是否正确提取：待确认
+- 用户问题：`帮我查询 campaign 456 的当前状态。`
+- 模型 Raw Arguments：`{"campaignId": 456}`
+- Parsed campaignId：`456`
+- Java Tool Result：`campaignId=456, status=ACTIVE`
+- Final Answer：`广告系列 456 的当前状态为 **ACTIVE**（活跃）。`
+- 是否正确提取：是
+- Token Usage：第一次为 `304 / 28 / 332`，第二次为 `360 / 17 / 377`
 
 ### 学习记录
 
-- 理论阅读日期：待填写
-- 完整 Tool Call 是否真实跑通：待确认
-- 自测情况：待填写
-- 尚未理解的问题：待填写
-- 是否达到完成标准：待确认
+- 理论阅读日期：2026-11-30
+- 完整 Tool Call 是否真实跑通：是，已完成 Tool Definition、真实 Tool Call、Java 执行、Tool Result 回传和最终回答
+- 自测情况：未单独进行逐题口述自测，已通过代码阅读、运行结果和两次请求机制的问答确认理解
+- 尚未理解的问题：当前没有遗留问题
+- 是否达到完成标准：是
+- 实验边界：每个 Case 只调用一次，未记录耗时，不能据此判断 Token 或耗时规律。工具结果为本地固定模拟数据，未接数据库

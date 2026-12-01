@@ -4522,8 +4522,8 @@ constraints
 
 ## 学习记录
 
-- 理论阅读日期：待填写
-- 手写 Schema 练习：待填写
-- 自测情况：待填写
-- 尚未理解的问题：待填写
-- 是否达到完成标准：待确认
+- 理论阅读日期：2026-11-19
+- 手写 Schema 练习：后续在 `FullToolCallDemo` 和 `MultipleToolsDemo` 中完成 `campaignId` 参数 Schema，包含 `type`、`properties`、`required`、`minimum` 与 `additionalProperties`
+- 自测情况：未单独进行逐题口述自测，真实 Tool Call 已验证模型能按 Schema 生成整数 `campaignId`
+- 尚未理解的问题：当前没有遗留问题
+- 是否达到完成标准：是，已能区分 Tool Parameters Schema、Runtime Validation 和 Business Validation，并在 Java 执行前继续校验模型参数
