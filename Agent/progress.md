@@ -17,8 +17,8 @@
 ```text
 状态：🟡 学习中
 阶段：Phase 2 / Tool Calling 与 Agent Loop
-当前节点：Node 031 - Tool Result 设计（准备学习）
-当前笔记：029-1「Tool 参数校验到底应该怎么做？」与 030-1「Tool Error 到底应该怎么处理？」理论学习和本地实验已完成
+当前节点：Node 036 - Agent Loop（准备学习）
+当前笔记：031～035 理论学习已完成，033～035 最小安全护栏本地实验已完成
 
 主项目：projects/agent-learning-lab
 项目状态：继续作为长期 Agent 实验项目；下一阶段使用 Java 实现 Tool Calling
@@ -67,8 +67,13 @@ API 风格：OpenAI-compatible
 - ✅ Node 028：Tool Description 设计（理论学习和对比实验完成）
 - ✅ Node 029：Tool 参数校验（理论学习和本地实验完成）
 - ✅ Node 030：Tool Error（理论学习和本地实验完成）
-- 🟡 Node 031：Tool Result 设计（准备学习）
-- ⬜ Node 032～041：待学习
+- ✅ Node 031：Tool Result 设计（理论学习完成，独立 Demo 主动跳过）
+- ✅ Node 032：Read Tool 与 Write Tool（理论学习完成，独立 Demo 主动跳过）
+- ✅ Node 033：权限（理论学习和本地实验完成）
+- ✅ Node 034：Human Approval（理论学习和本地实验完成）
+- ✅ Node 035：幂等性（理论学习和本地实验完成）
+- 🟡 Node 036：Agent Loop（准备学习）
+- ⬜ Node 037～041：待学习
 - ⬜ Node 042：Tool Agent 项目（Campaign Assistant V1）
 
 > Phase 1 为阶段性收尾：Node 021 的核心项目实践已完成，但固定 Case / 回归验证主动跳过。当前进入 Phase 2；后续完整节点请查看 roadmap。
@@ -76,6 +81,34 @@ API 风格：OpenAI-compatible
 ---
 
 ## 当前实践
+
+### Node 035：幂等性
+
+- ✅ 新增 `ToolIdempotencyDemo`，验证无保护重复副作用、相同 Key 结果复用、不同 Key 独立执行和同 Key 不同参数冲突
+- ✅ 相同 Key 与相同参数只扣款一次，第二次结果标记 `reused=true`。相同 Key 与不同参数返回 `IDEMPOTENCY_CONFLICT`
+- ⬜ 使用单线程进程内 `HashMap`，不代表生产级并发、持久化或事务安全
+
+### Node 034：Human Approval
+
+- ✅ 新增 `HumanApprovalDemo`，验证 PENDING 不执行、APPROVED 执行、REJECTED 阻止和确认后参数绑定
+- ✅ Pending Action 确认 `newBudget=500` 后，即使模型重新生成 `5000`，Application 仍只执行已确认的 `500`
+- ⬜ 使用进程内对象模拟，未实现持久化、过期、多级审批或前端 Approval UI
+
+### Node 033：Agent Tool 权限
+
+- ✅ 新增 `ToolPermissionDemo`，验证同租户 Read 允许、无 Write 权限拒绝、跨租户拒绝和模型伪造 tenantId 仍拒绝
+- ✅ 权限与租户判断只使用 Application 提供的 `UserContext`，模型 arguments 不能覆盖可信身份上下文
+- ⬜ 使用固定用户与 Campaign 数据模拟，未接 Spring Security、JWT 或真实权限系统
+
+### Node 032：Read Tool 与 Write Tool
+
+- ✅ 理论阅读完成，已理解 Read Tool 主要观察状态，Write Tool 会产生真实副作用，并需要重新考虑权限、Approval、Retry 与幂等性
+- ⏭️ 独立 `ReadWriteToolDemo` 按学习收益主动跳过，重复副作用已在 Node 035 幂等实验中实际观察
+
+### Node 031：Tool Result 设计
+
+- ✅ 理论阅读完成，已理解 Tool Result 应从原始数据中裁剪模型下一步所需的 Relevant、Minimal、Structured、Safe 事实
+- ⏭️ 独立 `ToolResultDemo` 按学习收益主动跳过，DTO、Structured Output、Tool Result 回传与 Token 实验已覆盖相同工程基础
 
 ### Node 030：Tool Error
 
@@ -206,13 +239,19 @@ API 风格：OpenAI-compatible
 
 ## 下一步
 
-> **Node 031：Tool Result 设计（准备学习）**
+> **Node 036：Agent Loop（准备学习）**
 
-在 Tool 成功或失败后设计适合模型消费的结构化结果，控制字段、数据量和 Token 成本，避免把完整数据库对象或内部错误细节直接塞进上下文。
+把 Tool Call、参数校验、权限、执行、结果回传和终止条件放入循环，第一次实现模型可以连续观察、选择、执行并结束的 Agent Runtime。
 
 ---
 
 ## 最近进度
+
+### 2026-12-02
+
+- 已读完 031～035。031 Tool Result 与 032 Read / Write Tool 按学习收益完成理论学习并主动跳过独立 Demo
+- 新增 `ToolPermissionDemo`、`HumanApprovalDemo` 和 `ToolIdempotencyDemo`，权限、审批和幂等性各四个本地 Case 均得到预期结果
+- 三个实验未调用模型或外部基础设施，当前进入 Node 036「Agent Loop」准备阶段
 
 ### 2026-12-01
 
