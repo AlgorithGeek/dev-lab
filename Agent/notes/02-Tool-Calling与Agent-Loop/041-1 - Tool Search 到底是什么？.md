@@ -2261,3 +2261,14 @@ Node 042：Campaign Assistant V1
 # 本篇一句话总结
 
 > **Tool Search 的本质，是把“完整工具库”与“当前模型真正需要看到的候选工具集”分开：Application 先根据任务、权限和运行环境缩小能力范围，再让 LLM 在小而相关的候选集中做最终 Tool Selection。**
+
+---
+
+## 学习记录
+
+- 理论阅读日期：2026-12-03
+- 理论学习状态：已读完
+- Tool Search 本地实验：按用户决定跳过
+- 跳过原因：当前学习项目的 Tool 数量很少，全部提供给模型仍然清晰，暂时没有引入关键词搜索、Embedding、Top-K 或 Rerank 的实际需求
+- 已建立的认知：Tool Search 负责从完整 Registry 找到候选集合，Tool Selection 负责让模型在候选集合中做最终选择，权限过滤必须发生在暴露能力之前或同时发生
+- 是否达到完成标准：理论范围完成，Recall、Precision、Candidate Trace 和 Dynamic Tool Loading 尚未通过代码验证，后续仅在 Node 042 项目确有需要时补齐

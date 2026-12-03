@@ -2604,3 +2604,14 @@ Dynamic Tool Loading
 # 本篇一句话总结
 
 > **Tool Context 的本质，是把“模型生成的业务意图”和“Application 掌握的可信执行事实”彻底分开：模型可以决定要操作什么，但用户是谁、属于哪个租户、拥有什么权限、如何追踪和何时超时，必须由 Application Runtime 控制。**
+
+---
+
+## 学习记录
+
+- 理论阅读日期：2026-12-03
+- 理论学习状态：已读完
+- 独立 Tool Context 实验：按用户决定跳过
+- 已有相关证据：Node 033 `ToolPermissionDemo` 已验证模型 arguments 中伪造的 `tenantId` 不能覆盖 Application 提供的真实 `UserContext`
+- 已建立的认知：Model Arguments 只承载模型可决定的业务输入，userId、tenantId、permissions、traceId、requestId、sessionId 与 deadline 等可信事实由 Application Context 提供
+- 是否达到完成标准：理论范围完成，traceId 传播、deadline、异步 Context Propagation 与 Resume 场景尚未通过代码验证，后续在 Node 042 项目中按需补齐

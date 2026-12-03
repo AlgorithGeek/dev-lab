@@ -3006,3 +3006,14 @@ Final Answer
 # 本篇一句话总结
 
 > **Agent Loop 的本质不是让 AI 自己无限运行，而是由 Application 维护 Context、反复调用 LLM、执行被允许的 Tool、把 Observation 放回 Context，并持续推进，直到满足结束条件。**
+
+---
+
+## 学习记录
+
+- 理论阅读日期：2026-12-03
+- 理论学习状态：已读完
+- `AgentLoopDemo`：按用户决定跳过，未实现
+- 真实 API 实验：未执行
+- 已建立的认知：Agent Loop 由 Application 维护 messages、反复调用模型、执行允许的 Tool、回传 Observation，并在最终回答或系统边界满足时结束
+- 是否达到完成标准：理论范围完成，最小 Agent Runtime 的代码实现与运行验证尚未完成，后续在 Node 042 项目中按需补齐

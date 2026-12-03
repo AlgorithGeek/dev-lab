@@ -2755,3 +2755,13 @@ Agent ───────┼→ queryMetaAds
 # 本篇一句话总结
 
 > **Agent Loop Detection 的目标不是证明模型“真的无限循环”，而是通过观察 Tool Call、参数、结果和执行轨迹，尽早发现明显重复且无进展的行为；它是 MAX_TURNS 之前的一层智能保护，但永远不能替代硬终止、Timeout、Budget 和幂等性。**
+
+---
+
+## 学习记录
+
+- 理论阅读日期：2026-12-03
+- 理论学习状态：已读完
+- 循环检测实验：按用户决定跳过，未实现连续重复、ABAB、No Progress 或执行预算检测
+- 已建立的认知：Loop Detection 是启发式保护，不能替代 Max Turns、Timeout、Budget 和 Write Tool 幂等性
+- 是否达到完成标准：理论范围完成，重复签名归一化、周期检测和误判边界尚未通过代码验证，后续在 Node 042 项目中按需补齐

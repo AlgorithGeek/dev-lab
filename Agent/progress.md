@@ -15,10 +15,10 @@
 ## 当前状态
 
 ```text
-状态：⏸️ 暂缓
+状态：🟡 学习中
 阶段：Phase 2 / Tool Calling 与 Agent Loop
-当前节点：Node 036 - Agent Loop（笔记已加入，学习与实验暂缓）
-当前笔记：036～041 学习资料已加入，尚未确认理论学习完成，也未开始后续实现与实验
+当前节点：Node 042 - Campaign Assistant V1（准备开始）
+当前笔记：036～041 理论阅读已完成，独立代码与实验按用户决定跳过，未验证能力将在项目中按需补齐
 
 主项目：projects/agent-learning-lab
 项目状态：继续作为长期 Agent 实验项目；下一阶段使用 Java 实现 Tool Calling
@@ -72,9 +72,13 @@ API 风格：OpenAI-compatible
 - ✅ Node 033：权限（理论学习和本地实验完成）
 - ✅ Node 034：Human Approval（理论学习和本地实验完成）
 - ✅ Node 035：幂等性（理论学习和本地实验完成）
-- 🟡 Node 036：Agent Loop（理论笔记已加入，学习与实验暂缓）
-- ⬜ Node 037～041：笔记已加入，待学习
-- ⬜ Node 042：Tool Agent 项目（Campaign Assistant V1）
+- ✅ Node 036：Agent Loop（理论阅读完成，最小 Agent Runtime 实验跳过）
+- ✅ Node 037：Termination Condition（理论阅读完成，本地模拟跳过）
+- ✅ Node 038：无限循环（理论阅读完成，Loop Detection 实验跳过）
+- ✅ Node 039：并行 Tool Call（理论阅读完成，真实模型与并行实验跳过）
+- ✅ Node 040：Tool Context（理论阅读完成，独立实验跳过，复用 Node 033 相关证据）
+- ✅ Node 041：Tool Search（理论阅读完成，本地搜索实验跳过）
+- 🟡 Node 042：Tool Agent 项目（Campaign Assistant V1，准备开始）
 
 > Phase 1 为阶段性收尾：Node 021 的核心项目实践已完成，但固定 Case / 回归验证主动跳过。当前进入 Phase 2；后续完整节点请查看 roadmap。
 
@@ -239,9 +243,9 @@ API 风格：OpenAI-compatible
 
 ## 下一步
 
-> **Node 036：Agent Loop（暂缓）**
+> **Node 042：Campaign Assistant V1（准备开始）**
 
-当前先暂停继续推进。恢复学习后从 036-1 理论篇开始，再决定是否只保留一个最小 `AgentLoopDemo`，Termination、循环检测、并行 Tool Call、Tool Context 和 Tool Search 暂不实现。
+停止继续逐节点补孤立实验，转入 Phase 2 综合项目。后续通过 Campaign Assistant V1 边实现边复习 Tool Definition、Selection、Validation、Error、Result 和 Agent Loop，只在项目实际需要时加入 Termination、Loop Detection、Parallel Tool Call、Tool Context 或 Tool Search。
 
 ---
 
@@ -250,8 +254,8 @@ API 风格：OpenAI-compatible
 ### 2026-12-03
 
 - 已加入 036-1「Agent Loop」、037-1「Termination Condition」、038-1「Agent 无限循环」、039-1「并行 Tool Call」、040-1「Tool Context」和 041-1「Tool Search」学习资料
-- 当前尚未确认 036～041 理论学习完成，也未新增 `AgentLoopDemo` 或运行相关实验
-- 用户决定暂缓后续实验与实现，当前学习位置保留在 Node 036，恢复时间未确定
+- 用户确认已读完 036～041，按用户决定跳过各节点独立代码与实验。笔记已逐项注明未验证范围，没有把跳过内容记录为已执行
+- 用户决定停止继续逐知识点做孤立实验，改为进入 Node 042 Campaign Assistant V1，在项目实现中按需复习和补齐 Agent Loop 相关能力
 
 ### 2026-12-02
 

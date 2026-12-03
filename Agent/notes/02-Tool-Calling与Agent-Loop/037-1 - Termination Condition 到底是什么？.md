@@ -2690,3 +2690,13 @@ Node 038 进一步解决的是：
 # 本篇一句话总结
 
 > **Termination Condition 的本质，是让 Agent Runtime 的“继续执行”始终处于 Application 的边界控制之下：模型可以主动完成任务，但无论模型是否愿意停止，系统都必须能够在达到轮数、时间、预算、错误或取消条件时可靠地结束执行。**
+
+---
+
+## 学习记录
+
+- 理论阅读日期：2026-12-03
+- 理论学习状态：已读完
+- 本地模拟：按用户决定跳过，未执行 Final Answer、Max Turns、Timeout 与 Fatal Error Case
+- 已建立的认知：自然结束与强制结束需要分开，Application 必须通过 Max Turns、Timeout、Budget、Fatal Error 与 Manual Stop 保证运行可终止
+- 是否达到完成标准：理论范围完成，Termination Policy 的代码实现与边界测试尚未完成，后续在 Node 042 项目中按需补齐
