@@ -15,10 +15,10 @@
 ## 当前状态
 
 ```text
-状态：🟡 学习中
+状态：⏸️ 暂缓
 阶段：Phase 2 / Tool Calling 与 Agent Loop
-当前节点：Node 036 - Agent Loop（准备学习）
-当前笔记：031～035 理论学习已完成，033～035 最小安全护栏本地实验已完成
+当前节点：Node 036 - Agent Loop（笔记已加入，学习与实验暂缓）
+当前笔记：036～041 学习资料已加入，尚未确认理论学习完成，也未开始后续实现与实验
 
 主项目：projects/agent-learning-lab
 项目状态：继续作为长期 Agent 实验项目；下一阶段使用 Java 实现 Tool Calling
@@ -72,8 +72,8 @@ API 风格：OpenAI-compatible
 - ✅ Node 033：权限（理论学习和本地实验完成）
 - ✅ Node 034：Human Approval（理论学习和本地实验完成）
 - ✅ Node 035：幂等性（理论学习和本地实验完成）
-- 🟡 Node 036：Agent Loop（准备学习）
-- ⬜ Node 037～041：待学习
+- 🟡 Node 036：Agent Loop（理论笔记已加入，学习与实验暂缓）
+- ⬜ Node 037～041：笔记已加入，待学习
 - ⬜ Node 042：Tool Agent 项目（Campaign Assistant V1）
 
 > Phase 1 为阶段性收尾：Node 021 的核心项目实践已完成，但固定 Case / 回归验证主动跳过。当前进入 Phase 2；后续完整节点请查看 roadmap。
@@ -239,13 +239,19 @@ API 风格：OpenAI-compatible
 
 ## 下一步
 
-> **Node 036：Agent Loop（准备学习）**
+> **Node 036：Agent Loop（暂缓）**
 
-把 Tool Call、参数校验、权限、执行、结果回传和终止条件放入循环，第一次实现模型可以连续观察、选择、执行并结束的 Agent Runtime。
+当前先暂停继续推进。恢复学习后从 036-1 理论篇开始，再决定是否只保留一个最小 `AgentLoopDemo`，Termination、循环检测、并行 Tool Call、Tool Context 和 Tool Search 暂不实现。
 
 ---
 
 ## 最近进度
+
+### 2026-12-03
+
+- 已加入 036-1「Agent Loop」、037-1「Termination Condition」、038-1「Agent 无限循环」、039-1「并行 Tool Call」、040-1「Tool Context」和 041-1「Tool Search」学习资料
+- 当前尚未确认 036～041 理论学习完成，也未新增 `AgentLoopDemo` 或运行相关实验
+- 用户决定暂缓后续实验与实现，当前学习位置保留在 Node 036，恢复时间未确定
 
 ### 2026-12-02
 
