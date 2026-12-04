@@ -1,0 +1,23 @@
+[
+  {
+    "id": "D001",
+    "name": "大虞",
+    "startYear": 1,
+    "endYear": 386,
+    "description": "苍玄世界的第一个统一王朝。"
+  },
+  {
+    "id": "D002",
+    "name": "天玄",
+    "startYear": 412,
+    "endYear": 1289,
+    "description": "以灵脉资源为基础的修炼文明。"
+  },
+  {
+    "id": "D003",
+    "name": "大宁",
+    "startYear": 1302,
+    "endYear": null,
+    "description": "在旧秩序瓦解后建立的新王朝。"
+  }
+]

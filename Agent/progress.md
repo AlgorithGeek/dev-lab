@@ -17,17 +17,20 @@
 ```text
 状态：🟡 学习中
 阶段：Phase 2 / Tool Calling 与 Agent Loop
-当前节点：Node 042 - Campaign Assistant V1（准备开始）
+当前节点：Node 042 - World Archive V0.1（项目骨架已搭建，核心待实践）
 当前笔记：036～041 理论阅读已完成，独立代码与实验按用户决定跳过，未验证能力将在项目中按需补齐
 
 主项目：projects/agent-learning-lab
-项目状态：继续作为长期 Agent 实验项目；下一阶段使用 Java 实现 Tool Calling
+项目状态：保留为长期 Agent 实验项目
+
+当前阶段项目：projects/world-archive
+项目状态：最小 Maven CLI 骨架；JSON 示例数据已准备，Tool 与 Agent Loop 留待共同学习实现
 
 阶段项目：projects/smart-text-analyzer
 项目状态：核心功能已完成，按用户决定停止继续开发；不追加 Retry、项目级 Token Usage 或 Evaluation 功能
 
 主要语言：Java
-主要后端框架：Spring Boot
+主要后端框架：Spring Boot（既有阶段项目）；World Archive V0.1 不引入框架
 当前 Provider：阿里云百炼 Model Studio
 当前主模型：qwen3.8-max
 API 风格：OpenAI-compatible
@@ -78,13 +81,20 @@ API 风格：OpenAI-compatible
 - ✅ Node 039：并行 Tool Call（理论阅读完成，真实模型与并行实验跳过）
 - ✅ Node 040：Tool Context（理论阅读完成，独立实验跳过，复用 Node 033 相关证据）
 - ✅ Node 041：Tool Search（理论阅读完成，本地搜索实验跳过）
-- 🟡 Node 042：Tool Agent 项目（Campaign Assistant V1，准备开始）
+- 🟡 Node 042：Tool Agent 项目（World Archive V0.1，骨架已搭建，核心待实践）
 
 > Phase 1 为阶段性收尾：Node 021 的核心项目实践已完成，但固定 Case / 回归验证主动跳过。当前进入 Phase 2；后续完整节点请查看 roadmap。
 
 ---
 
 ## 当前实践
+
+### Node 042：World Archive V0.1
+
+- ✅ 新增独立 Java 21 Maven CLI 项目骨架，沿用 FastJSON2；准备少量虚构 JSON 示例数据
+- ⬜ 尚未实现数据加载、查询 Tool、Tool Definition、Dispatcher、LLM Client、Agent Loop 与对话交互链路
+- ⬜ 尚未进行 Maven 编译与模型 API 实测；不标记 Node 042 完成
+- 本阶段不接数据库、不使用 Spring Boot；项目只服务于当前学习兴趣，不要求贯穿后续 Phase
 
 ### Node 035：幂等性
 
@@ -243,13 +253,18 @@ API 风格：OpenAI-compatible
 
 ## 下一步
 
-> **Node 042：Campaign Assistant V1（准备开始）**
+> **Node 042：World Archive V0.1（骨架已搭建）**
 
-停止继续逐节点补孤立实验，转入 Phase 2 综合项目。后续通过 Campaign Assistant V1 边实现边复习 Tool Definition、Selection、Validation、Error、Result 和 Agent Loop，只在项目实际需要时加入 Termination、Loop Detection、Parallel Tool Call、Tool Context 或 Tool Search。
+先在 IDEA 打开项目，再共同实现 JSON 数据加载与第一个查询 Tool，随后逐步接入模型、Tool Dispatcher 和有界 Agent Loop。保留必要的实际验证，不要求为每个知识点另做独立 Demo。后续可以继续迭代、切换 Mini Codex 或其他项目，不预先绑定 RAG 阶段。
 
 ---
 
 ## 最近进度
+
+### 2026-12-04
+
+- 用户决定将 Node 042 的广告助手替换为 World Archive（世界档案馆），采用 Java 21 + Maven + JSON + CLI，不接数据库、不使用 Spring Boot
+- 初始化独立项目；后续共同学习与编写 Tool、模型调用和 Agent Loop，暂未验证编译或完整运行链路
 
 ### 2026-12-03
 

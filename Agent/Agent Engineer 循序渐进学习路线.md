@@ -1418,26 +1418,27 @@ Dynamic Tool Loading
 
 # Node 042：Tool Agent 项目
 
-实现：
+实现一个可自主选择并连续调用多个 Tool 的 Agent。
 
-## Campaign Assistant V1
+当前阶段项目（2026-12-04）：**World Archive V0.1（世界档案馆）**。
 
-Tools：
+使用 Java 21、Maven、FastJSON2、JDK HttpClient 和百炼模型 API，通过 CLI 交互，虚构世界数据保存为 JSON；不引入 Spring Boot 或数据库。
 
-```text
-queryCampaign
-queryMetrics
-queryBudget
-queryAccount
-```
-
-用户：
+计划 Tools（按需实现）：
 
 ```text
-帮我看看 campaign 123 最近表现怎么样。
+listDynasties
+queryDynasty
+searchPerson
+queryHistory
+queryEvent
 ```
 
-Agent 自动决定需要调用哪些接口。
+示例：天玄王朝是如何建立的？它之前是什么时代？
+
+核心目标：模型自主选择工具，Application 执行工具并回传结果，通过有界 Agent Loop 完成回答。先验证最小闭环，再按需要补齐异常与终止条件。
+
+原 Campaign Assistant V1 作为可选练习场景保留；项目可以根据兴趣切换，后续 Phase 不要求沿用同一个项目。
 
 ---
 
