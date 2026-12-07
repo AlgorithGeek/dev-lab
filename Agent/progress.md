@@ -16,9 +16,9 @@
 
 ```text
 状态：🟡 学习中
-阶段：Phase 2 / Tool Calling 与 Agent Loop
-当前节点：Node 042 - World Archive V0.1（项目骨架已搭建，核心待实践）
-当前笔记：036～041 理论阅读已完成，独立代码与实验按用户决定跳过，未验证能力将在项目中按需补齐
+阶段：Phase 3 / RAG（Phase 2 的 Node 042 项目暂缓，尚未完成）
+当前节点：Node 043 - 为什么需要 RAG
+当前笔记：043-1「为什么需要 RAG？」已生成，待阅读与理解；Node 042 World Archive 保留，后续有项目动力时继续
 
 主项目：projects/agent-learning-lab
 项目状态：保留为长期 Agent 实验项目
@@ -81,9 +81,21 @@ API 风格：OpenAI-compatible
 - ✅ Node 039：并行 Tool Call（理论阅读完成，真实模型与并行实验跳过）
 - ✅ Node 040：Tool Context（理论阅读完成，独立实验跳过，复用 Node 033 相关证据）
 - ✅ Node 041：Tool Search（理论阅读完成，本地搜索实验跳过）
-- 🟡 Node 042：Tool Agent 项目（World Archive V0.1，骨架已搭建，核心待实践）
+- 🟡 Node 042：Tool Agent 项目（World Archive V0.1，骨架已搭建，核心待实践；2026-12-07 起暂缓，后续继续）
 
-> Phase 1 为阶段性收尾：Node 021 的核心项目实践已完成，但固定 Case / 回归验证主动跳过。当前进入 Phase 2；后续完整节点请查看 roadmap。
+> Phase 1 为阶段性收尾：Node 021 的核心项目实践已完成，但固定 Case / 回归验证主动跳过。Phase 2 的理论节点 022～041 已完成；Node 042 项目仍未完成，目前按用户学习兴趣先进入 Phase 3。
+
+### Phase 3：RAG
+
+- 🟡 Node 043：为什么需要 RAG
+  - 已生成 `043-1 - 为什么需要 RAG？.md`
+  - 当前状态：笔记已准备，待用户阅读、提问与确认理解
+  - Node 042 不因进入 RAG 学习而视为完成，World Archive 后续继续
+- ⬜ Node 044：RAG 全流程
+- ⬜ Node 045：Embedding
+- ⬜ Node 046：向量
+- ⬜ Node 047：Cosine Similarity
+- ⬜ Node 048：Vector Database
 
 ---
 
@@ -253,13 +265,23 @@ API 风格：OpenAI-compatible
 
 ## 下一步
 
-> **Node 042：World Archive V0.1（骨架已搭建）**
+> **Node 043：为什么需要 RAG**
 
-先在 IDEA 打开项目，再共同实现 JSON 数据加载与第一个查询 Tool，随后逐步接入模型、Tool Dispatcher 和有界 Agent Loop。保留必要的实际验证，不要求为每个知识点另做独立 Demo。后续可以继续迭代、切换 Mini Codex 或其他项目，不预先绑定 RAG 阶段。
+先阅读 `notes/03-RAG/043-1 - 为什么需要 RAG？.md`，重点建立“为什么需要检索、RAG 与 Context / Tool Calling 的关系、为什么不能把所有资料直接塞给模型”的整体直觉。
+
+Node 043 理解后进入 Node 044「RAG 全流程」，再逐步学习 Chunk、Embedding、Vector、Similarity 与 Vector Database。
+
+Node 042 World Archive 暂缓但不取消；后续有项目动力时再回来继续 JSON 数据加载、第一个查询 Tool、Dispatcher 与 Agent Loop。
 
 ---
 
 ## 最近进度
+
+### 2026-12-07
+
+- 用户当前对 Node 042 项目实践动力较低，决定先暂缓 World Archive，不将 Node 042 标记完成
+- 按学习兴趣提前进入 Phase 3 / RAG，生成 Node 043 主笔记「为什么需要 RAG？」
+- 当前学习状态切换为 Node 043；后续读完并确认理解后再进入 Node 044「RAG 全流程」
 
 ### 2026-12-04
 
