@@ -17,8 +17,8 @@
 ```text
 状态：🟡 学习中
 阶段：Phase 3 / RAG（Phase 2 的 Node 042 项目暂缓，尚未完成）
-当前节点：Node 043 - 为什么需要 RAG
-当前笔记：043-1「为什么需要 RAG？」已生成，待阅读与理解；Node 042 World Archive 保留，后续有项目动力时继续
+当前节点：Node 044 - RAG 全流程
+当前笔记：043-1 已读完并完成当前学习范围；044-1「RAG 全流程到底是怎么跑起来的？」已生成，待阅读与理解；Node 042 World Archive 保留，后续有项目动力时继续
 
 主项目：projects/agent-learning-lab
 项目状态：保留为长期 Agent 实验项目
@@ -87,11 +87,14 @@ API 风格：OpenAI-compatible
 
 ### Phase 3：RAG
 
-- 🟡 Node 043：为什么需要 RAG
-  - 已生成 `043-1 - 为什么需要 RAG？.md`
-  - 当前状态：笔记已准备，待用户阅读、提问与确认理解
+- ✅ Node 043：为什么需要 RAG
+  - 已读完 `043-1 - 为什么需要 RAG？.md`
+  - 已理解 RAG 本身不是数据库，而是“检索外部知识 → 放入 Context → LLM 根据资料生成回答”的整体机制
+  - 已进一步澄清 RAG 与 Tool Calling 的相似点与区别，以及为什么不是所有知识都强制通过 RAG 获取
   - Node 042 不因进入 RAG 学习而视为完成，World Archive 后续继续
-- ⬜ Node 044：RAG 全流程
+- 🟡 Node 044：RAG 全流程
+  - 已生成 `044-1 - RAG 全流程到底是怎么跑起来的？.md`
+  - 当前状态：笔记已准备，待用户阅读、提问与确认理解
 - ⬜ Node 045：Embedding
 - ⬜ Node 046：向量
 - ⬜ Node 047：Cosine Similarity
@@ -265,11 +268,11 @@ API 风格：OpenAI-compatible
 
 ## 下一步
 
-> **Node 043：为什么需要 RAG**
+> **Node 044：RAG 全流程**
 
-先阅读 `notes/03-RAG/043-1 - 为什么需要 RAG？.md`，重点建立“为什么需要检索、RAG 与 Context / Tool Calling 的关系、为什么不能把所有资料直接塞给模型”的整体直觉。
+先阅读 `notes/03-RAG/044-1 - RAG 全流程到底是怎么跑起来的？.md`，重点掌握 RAG 的两条主链路：Indexing（数据摄取 / 建索引）与 Retrieval（用户查询 / 检索），以及 Parse、Cleaning、Deduplication、Metadata、Version、Chunk、Embedding、Vector Store、Query Processing、Top-K、Context 和 Generation 在整条链路中的位置。
 
-Node 043 理解后进入 Node 044「RAG 全流程」，再逐步学习 Chunk、Embedding、Vector、Similarity 与 Vector Database。
+Node 044 理解后进入 Node 045「Embedding」，再继续学习 Vector、Cosine Similarity 与 Vector Database。
 
 Node 042 World Archive 暂缓但不取消；后续有项目动力时再回来继续 JSON 数据加载、第一个查询 Tool、Dispatcher 与 Agent Loop。
 
@@ -281,7 +284,9 @@ Node 042 World Archive 暂缓但不取消；后续有项目动力时再回来继
 
 - 用户当前对 Node 042 项目实践动力较低，决定先暂缓 World Archive，不将 Node 042 标记完成
 - 按学习兴趣提前进入 Phase 3 / RAG，生成 Node 043 主笔记「为什么需要 RAG？」
-- 当前学习状态切换为 Node 043；后续读完并确认理解后再进入 Node 044「RAG 全流程」
+- 用户已读完 Node 043，并进一步讨论 RAG 与 Tool Calling 的相似与差异，以及为什么不应让所有知识都强制走 RAG
+- Node 043 按当前理论学习范围完成；已生成 Node 044 主笔记「RAG 全流程到底是怎么跑起来的？」
+- 当前学习状态切换为 Node 044；重点掌握 Indexing 与 Retrieval 两条链路
 
 ### 2026-12-04
 
