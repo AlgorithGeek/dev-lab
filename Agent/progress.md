@@ -17,8 +17,8 @@
 ```text
 状态：🟡 学习中
 阶段：Phase 3 / RAG（Phase 2 的 Node 042 项目暂缓，尚未完成）
-当前节点：Node 045 - Embedding
-当前笔记：044-1 已读完并完成当前学习范围；045-1「Embedding 到底是什么？」已生成，待阅读与理解；Node 042 World Archive 保留，后续有项目动力时继续
+当前节点：Node 046 - Vector（向量）
+当前笔记：045-1 已读完并完成当前学习范围；046-1「Vector（向量）到底是什么？」已生成，待阅读与理解；Node 042 World Archive 保留，后续有项目动力时继续
 
 主项目：projects/agent-learning-lab
 项目状态：保留为长期 Agent 实验项目
@@ -96,10 +96,13 @@ API 风格：OpenAI-compatible
   - 已读完 `044-1 - RAG 全流程到底是怎么跑起来的？.md`
   - 已理解 RAG 的两条主链路：Indexing（把原始知识加工成可检索形式）与 Retrieval / Query Pipeline（用户提问时检索相关知识并构造 Context）
   - 已进一步澄清 Embedding、Vector Store、Retrieval、Query Processing 的位置，以及“哪些应用工程知识应掌握、哪些底层算法可暂时视为黑盒”
-- 🟡 Node 045：Embedding
-  - 已生成 `045-1 - Embedding 到底是什么？.md`
+- ✅ Node 045：Embedding
+  - 已读完 `045-1 - Embedding 到底是什么？.md`
+  - 已理解 Embedding Model 是已训练好的模型，负责将文本映射到固定维度的向量空间
+  - 已进一步理解“语义相近 → 向量接近”来自模型训练出的表示能力，而不是数字本身天然有语义；模型内部训练算法当前按 Agent Engineer 学习边界视为黑盒
+- 🟡 Node 046：向量
+  - 已生成 `046-1 - Vector（向量）到底是什么？.md`
   - 当前状态：笔记已准备，待用户阅读、提问与确认理解
-- ⬜ Node 046：向量
 - ⬜ Node 047：Cosine Similarity
 - ⬜ Node 048：Vector Database
 
@@ -271,17 +274,23 @@ API 风格：OpenAI-compatible
 
 ## 下一步
 
-> **Node 045：Embedding**
+> **Node 046：Vector（向量）**
 
-先阅读 `notes/03-RAG/045-1 - Embedding 到底是什么？.md`，重点掌握 Embedding 的输入输出、它为什么能够支持语义检索、Document / Query 如何进入同一向量空间、Query Rewrite 与 Embedding 的区别，以及 Agent Engineer 对 Embedding 应掌握到什么程度、哪些模型训练细节可以暂时作为黑盒。
+先阅读 `notes/03-RAG/046-1 - Vector（向量）到底是什么？.md`，重点掌握 Vector、Dimension、Distance、Similarity、Nearest Neighbor，以及 Vector 在 RAG 中作为“语义坐标”的角色；只学习 RAG 所需的数学直觉，不展开系统线性代数与 ANN 底层算法。
 
-Node 045 理解后进入 Node 046「向量」，只学习 RAG 所需的 Vector、Dimension、Distance 与 Similarity 基础直觉。
+Node 046 理解后进入 Node 047「Cosine Similarity」，专门理解余弦相似度在衡量什么。
 
 Node 042 World Archive 暂缓但不取消；后续有项目动力时再回来继续 JSON 数据加载、第一个查询 Tool、Dispatcher 与 Agent Loop。
 
 ---
 
 ## 最近进度
+
+### 2026-12-09
+
+- 用户已读完 Node 045「Embedding 到底是什么？」并进一步追问 Embedding Model 为什么能把“伏特加 / 老白干”这类语义关系映射到数学向量空间
+- 已澄清语义关系来自模型训练出的表示能力（Representation Learning），数学向量本身不天然拥有语义；Embedding Model 内部训练细节继续按 Agent Engineer 学习边界视为黑盒
+- 已生成 Node 046「Vector（向量）到底是什么？」；当前学习状态切换为 Node 046，重点学习 Vector、Dimension、Distance、Similarity 与最近邻搜索的必要直觉
 
 ### 2026-12-07
 
