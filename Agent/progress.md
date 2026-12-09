@@ -17,8 +17,8 @@
 ```text
 状态：🟡 学习中
 阶段：Phase 3 / RAG（Phase 2 的 Node 042 项目暂缓，尚未完成）
-当前节点：Node 044 - RAG 全流程
-当前笔记：043-1 已读完并完成当前学习范围；044-1「RAG 全流程到底是怎么跑起来的？」已生成，待阅读与理解；Node 042 World Archive 保留，后续有项目动力时继续
+当前节点：Node 045 - Embedding
+当前笔记：044-1 已读完并完成当前学习范围；045-1「Embedding 到底是什么？」已生成，待阅读与理解；Node 042 World Archive 保留，后续有项目动力时继续
 
 主项目：projects/agent-learning-lab
 项目状态：保留为长期 Agent 实验项目
@@ -92,10 +92,13 @@ API 风格：OpenAI-compatible
   - 已理解 RAG 本身不是数据库，而是“检索外部知识 → 放入 Context → LLM 根据资料生成回答”的整体机制
   - 已进一步澄清 RAG 与 Tool Calling 的相似点与区别，以及为什么不是所有知识都强制通过 RAG 获取
   - Node 042 不因进入 RAG 学习而视为完成，World Archive 后续继续
-- 🟡 Node 044：RAG 全流程
-  - 已生成 `044-1 - RAG 全流程到底是怎么跑起来的？.md`
+- ✅ Node 044：RAG 全流程
+  - 已读完 `044-1 - RAG 全流程到底是怎么跑起来的？.md`
+  - 已理解 RAG 的两条主链路：Indexing（把原始知识加工成可检索形式）与 Retrieval / Query Pipeline（用户提问时检索相关知识并构造 Context）
+  - 已进一步澄清 Embedding、Vector Store、Retrieval、Query Processing 的位置，以及“哪些应用工程知识应掌握、哪些底层算法可暂时视为黑盒”
+- 🟡 Node 045：Embedding
+  - 已生成 `045-1 - Embedding 到底是什么？.md`
   - 当前状态：笔记已准备，待用户阅读、提问与确认理解
-- ⬜ Node 045：Embedding
 - ⬜ Node 046：向量
 - ⬜ Node 047：Cosine Similarity
 - ⬜ Node 048：Vector Database
@@ -268,11 +271,11 @@ API 风格：OpenAI-compatible
 
 ## 下一步
 
-> **Node 044：RAG 全流程**
+> **Node 045：Embedding**
 
-先阅读 `notes/03-RAG/044-1 - RAG 全流程到底是怎么跑起来的？.md`，重点掌握 RAG 的两条主链路：Indexing（数据摄取 / 建索引）与 Retrieval（用户查询 / 检索），以及 Parse、Cleaning、Deduplication、Metadata、Version、Chunk、Embedding、Vector Store、Query Processing、Top-K、Context 和 Generation 在整条链路中的位置。
+先阅读 `notes/03-RAG/045-1 - Embedding 到底是什么？.md`，重点掌握 Embedding 的输入输出、它为什么能够支持语义检索、Document / Query 如何进入同一向量空间、Query Rewrite 与 Embedding 的区别，以及 Agent Engineer 对 Embedding 应掌握到什么程度、哪些模型训练细节可以暂时作为黑盒。
 
-Node 044 理解后进入 Node 045「Embedding」，再继续学习 Vector、Cosine Similarity 与 Vector Database。
+Node 045 理解后进入 Node 046「向量」，只学习 RAG 所需的 Vector、Dimension、Distance 与 Similarity 基础直觉。
 
 Node 042 World Archive 暂缓但不取消；后续有项目动力时再回来继续 JSON 数据加载、第一个查询 Tool、Dispatcher 与 Agent Loop。
 
@@ -285,8 +288,9 @@ Node 042 World Archive 暂缓但不取消；后续有项目动力时再回来继
 - 用户当前对 Node 042 项目实践动力较低，决定先暂缓 World Archive，不将 Node 042 标记完成
 - 按学习兴趣提前进入 Phase 3 / RAG，生成 Node 043 主笔记「为什么需要 RAG？」
 - 用户已读完 Node 043，并进一步讨论 RAG 与 Tool Calling 的相似与差异，以及为什么不应让所有知识都强制走 RAG
-- Node 043 按当前理论学习范围完成；已生成 Node 044 主笔记「RAG 全流程到底是怎么跑起来的？」
-- 当前学习状态切换为 Node 044；重点掌握 Indexing 与 Retrieval 两条链路
+- Node 043 按当前理论学习范围完成；已生成并读完 Node 044「RAG 全流程到底是怎么跑起来的？」
+- 用户已建立 Indexing / Retrieval 两条链路，并进一步追问 Embedding、Vector Store、Retrieval、Query Processing 以及 RAG 与模型的关系
+- 已生成 Node 045「Embedding 到底是什么？」；当前学习状态切换为 Node 045
 
 ### 2026-12-04
 
