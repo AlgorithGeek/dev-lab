@@ -17,8 +17,8 @@
 ```text
 状态：🟡 学习中
 阶段：Phase 3 / RAG（Phase 2 的 Node 042 项目暂缓，尚未完成）
-当前节点：Node 047 - Cosine Similarity（余弦相似度）
-当前笔记：046-1 已读完并完成当前学习范围；047-1「Cosine Similarity（余弦相似度）到底在衡量什么？」已生成，待阅读与理解；Node 042 World Archive 保留，后续有项目动力时继续
+当前节点：Node 048 - Vector Database
+当前笔记：047-1 已读完并完成当前学习范围；048-1「Vector Database 到底是什么？」已生成，待阅读与理解；Node 042 World Archive 保留，后续有项目动力时继续
 
 主项目：projects/agent-learning-lab
 项目状态：保留为长期 Agent 实验项目
@@ -104,10 +104,13 @@ API 风格：OpenAI-compatible
   - 已读完 `046-1 - Vector（向量）到底是什么？.md`
   - 已理解 Vector 是 Embedding 生成的数学表示 / 语义坐标，而不是存储系统本身
   - 已进一步区分 Vector 与 Vector Store / Vector Database：前者是被存储和比较的向量数据，后者负责保存 Vector、Chunk 与 Metadata 并提供检索能力
-- 🟡 Node 047：Cosine Similarity
-  - 已生成 `047-1 - Cosine Similarity（余弦相似度）到底在衡量什么？.md`
+- ✅ Node 047：Cosine Similarity
+  - 已读完 `047-1 - Cosine Similarity（余弦相似度）到底在衡量什么？.md`
+  - 已理解余弦相似度主要衡量向量方向 / 夹角关系，Embedding Model 负责产生有语义结构的向量空间，Cosine Similarity 只负责数学测量
+  - 已理解 Similarity / Distance / Score、Top-K 与 Threshold 的基本区别，并知道相似度高不等于答案正确率高
+- 🟡 Node 048：Vector Database
+  - 已生成 `048-1 - Vector Database 到底是什么？.md`
   - 当前状态：笔记已准备，待用户阅读、提问与确认理解
-- ⬜ Node 048：Vector Database
 
 ---
 
@@ -277,17 +280,23 @@ API 风格：OpenAI-compatible
 
 ## 下一步
 
-> **Node 047：Cosine Similarity（余弦相似度）**
+> **Node 048：Vector Database**
 
-先阅读 `notes/03-RAG/047-1 - Cosine Similarity（余弦相似度）到底在衡量什么？.md`，重点理解余弦相似度为什么主要比较向量方向 / 夹角、Similarity 与 Distance 的区别、Top-K 与 Threshold 的关系，以及为什么它只是 Retrieval 的度量信号而不是“答案正确率”。
+先阅读 `notes/03-RAG/048-1 - Vector Database 到底是什么？.md`，重点区分 Vector / Vector Store / Vector Database，理解向量数据库为什么要保存 Chunk + Vector + Metadata、为什么需要 Vector Index / ANN，以及它和 MySQL 精确查询的核心差异。
 
-Node 047 理解后进入 Node 048「Vector Database」，学习大量 Vector 到底如何存储和快速检索。
+Node 048 理解后进入 Node 049「Chunking」，开始学习文档切块为什么会直接影响 Retrieval Quality。
 
 Node 042 World Archive 暂缓但不取消；后续有项目动力时再回来继续 JSON 数据加载、第一个查询 Tool、Dispatcher 与 Agent Loop。
 
 ---
 
 ## 最近进度
+
+### 2026-12-10
+
+- 用户已读完 Node 047「Cosine Similarity（余弦相似度）到底在衡量什么？」并进入下一节点
+- 已生成 Node 048「Vector Database 到底是什么？」；当前学习状态切换为 Node 048
+- Node 048 重点区分 Vector / Vector Store / Vector Database，并用 MySQL 精确查询对比 Vector Similarity Search；ANN / HNSW 等底层索引算法继续按 Agent Engineer 学习边界视为黑盒
 
 ### 2026-12-10
 
