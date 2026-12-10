@@ -17,8 +17,8 @@
 ```text
 状态：🟡 学习中
 阶段：Phase 3 / RAG（Phase 2 的 Node 042 项目暂缓，尚未完成）
-当前节点：Node 046 - Vector（向量）
-当前笔记：045-1 已读完并完成当前学习范围；046-1「Vector（向量）到底是什么？」已生成，待阅读与理解；Node 042 World Archive 保留，后续有项目动力时继续
+当前节点：Node 047 - Cosine Similarity（余弦相似度）
+当前笔记：046-1 已读完并完成当前学习范围；047-1「Cosine Similarity（余弦相似度）到底在衡量什么？」已生成，待阅读与理解；Node 042 World Archive 保留，后续有项目动力时继续
 
 主项目：projects/agent-learning-lab
 项目状态：保留为长期 Agent 实验项目
@@ -100,10 +100,13 @@ API 风格：OpenAI-compatible
   - 已读完 `045-1 - Embedding 到底是什么？.md`
   - 已理解 Embedding Model 是已训练好的模型，负责将文本映射到固定维度的向量空间
   - 已进一步理解“语义相近 → 向量接近”来自模型训练出的表示能力，而不是数字本身天然有语义；模型内部训练算法当前按 Agent Engineer 学习边界视为黑盒
-- 🟡 Node 046：向量
-  - 已生成 `046-1 - Vector（向量）到底是什么？.md`
+- ✅ Node 046：向量
+  - 已读完 `046-1 - Vector（向量）到底是什么？.md`
+  - 已理解 Vector 是 Embedding 生成的数学表示 / 语义坐标，而不是存储系统本身
+  - 已进一步区分 Vector 与 Vector Store / Vector Database：前者是被存储和比较的向量数据，后者负责保存 Vector、Chunk 与 Metadata 并提供检索能力
+- 🟡 Node 047：Cosine Similarity
+  - 已生成 `047-1 - Cosine Similarity（余弦相似度）到底在衡量什么？.md`
   - 当前状态：笔记已准备，待用户阅读、提问与确认理解
-- ⬜ Node 047：Cosine Similarity
 - ⬜ Node 048：Vector Database
 
 ---
@@ -274,17 +277,22 @@ API 风格：OpenAI-compatible
 
 ## 下一步
 
-> **Node 046：Vector（向量）**
+> **Node 047：Cosine Similarity（余弦相似度）**
 
-先阅读 `notes/03-RAG/046-1 - Vector（向量）到底是什么？.md`，重点掌握 Vector、Dimension、Distance、Similarity、Nearest Neighbor，以及 Vector 在 RAG 中作为“语义坐标”的角色；只学习 RAG 所需的数学直觉，不展开系统线性代数与 ANN 底层算法。
+先阅读 `notes/03-RAG/047-1 - Cosine Similarity（余弦相似度）到底在衡量什么？.md`，重点理解余弦相似度为什么主要比较向量方向 / 夹角、Similarity 与 Distance 的区别、Top-K 与 Threshold 的关系，以及为什么它只是 Retrieval 的度量信号而不是“答案正确率”。
 
-Node 046 理解后进入 Node 047「Cosine Similarity」，专门理解余弦相似度在衡量什么。
+Node 047 理解后进入 Node 048「Vector Database」，学习大量 Vector 到底如何存储和快速检索。
 
 Node 042 World Archive 暂缓但不取消；后续有项目动力时再回来继续 JSON 数据加载、第一个查询 Tool、Dispatcher 与 Agent Loop。
 
 ---
 
 ## 最近进度
+
+### 2026-12-10
+
+- 用户已读完 Node 046「Vector（向量）到底是什么？」并确认理解 Vector 本身不是“存数据的东西”，Vector Store / Vector Database 才是负责保存 Vector、Chunk 与 Metadata 的存储与检索系统
+- 已生成 Node 047「Cosine Similarity（余弦相似度）到底在衡量什么？」；当前学习状态切换为 Node 047，重点理解方向 / 夹角、Similarity / Distance、Top-K 与 Threshold
 
 ### 2026-12-09
 
