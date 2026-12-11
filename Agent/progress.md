@@ -17,8 +17,8 @@
 ```text
 状态：🟡 学习中
 阶段：Phase 3 / RAG（Phase 2 的 Node 042 项目暂缓，尚未完成）
-当前节点：Node 052 - Metadata Filter
-当前笔记：050-1「Chunk Size 实验」方案已准备但尚未实际运行，当前按学习节奏暂缓实验；051-1「Metadata 到底是什么？」已读完并进入下一节点；052-1「Metadata Filter 到底是什么？」已生成，待阅读与理解；Node 042 World Archive 保留，后续有项目动力时继续
+当前节点：Node 053 - Top K
+当前笔记：050-1「Chunk Size 实验」方案已准备但尚未实际运行，当前按学习节奏暂缓实验；052-1「Metadata Filter 到底是什么？」已读完并进入下一节点；053-1「Top K 到底是什么？」已生成，待阅读与理解；Node 042 World Archive 保留，后续有项目动力时继续
 
 主项目：projects/agent-learning-lab
 项目状态：保留为长期 Agent 实验项目
@@ -124,10 +124,15 @@ API 风格：OpenAI-compatible
   - 已读完 `051-1 - Metadata 到底是什么？.md` 并进入下一节点
   - 已理解 Metadata 是附着在 Chunk 上的结构化信息，可用于 Filter、Permission、Version、Citation、Update/Delete 与 Debug
   - 已理解 Metadata 与 Embedding 的职责不同：前者提供精确结构化约束，后者负责语义表示
-- 🟡 Node 052：Metadata Filter
-  - 已生成 `052-1 - Metadata Filter 到底是什么？.md`
+- ✅ Node 052：Metadata Filter
+  - 已读完 `052-1 - Metadata Filter 到底是什么？.md` 并进入下一节点
+  - 已理解 Filter 与 Vector Search 的分工：Filter 负责结构化精确约束，Similarity 负责候选相关性排序
+  - 已理解业务 Filter 与权限 Filter 的区别，以及 tenantId / permission 等安全条件必须来自可信 Application Context
+  - 已理解 Pre-filter / Post-filter 的基本概念，以及 Filter 过严可能降低 Recall、影响最终 Top K 数量
+- 🟡 Node 053：Top K
+  - 已生成 `053-1 - Top K 到底是什么？.md`
   - 当前状态：笔记已准备，待用户阅读、提问与确认理解
-  - 重点理解 Filter 与 Vector Search 的分工、业务 Filter 与权限 Filter 的区别、可信 Application Context、安全边界、Pre-filter / Post-filter、Filter 对 Recall / Top K / Debug 的影响
+  - 重点理解 K 太小造成漏召回、K 太大造成 Context Noise，以及 Top K 与 Chunk Size、Token Cost、Threshold、Metadata Filter、Rerank 和 Evaluation 的关系
 
 ---
 
@@ -297,19 +302,27 @@ API 风格：OpenAI-compatible
 
 ## 下一步
 
-> **Node 052：Metadata Filter**
+> **Node 053：Top K**
 
-先阅读 `notes/03-RAG/052-1 - Metadata Filter 到底是什么？.md`，重点理解 Metadata Filter 是给语义检索增加结构化精确约束：业务 Filter 用于缩小范围、提高相关性，权限 Filter 则用于建立租户 / 用户 / 部门的安全边界。
+先阅读 `notes/03-RAG/053-1 - Top K 到底是什么？.md`，重点理解 Top K 是“按相关性排序后保留前 K 个结果”，以及 K 太小容易漏掉正确知识、K 太大容易增加 Context Noise、Prompt Token、Latency 与 Cost。
 
-尤其要记住：`tenantId`、权限等安全条件必须来自可信 Application Context，而不能交给 LLM 或前端自由决定；同时理解 Filter 过严会降低 Recall，并会和 Top K 的实际结果数量发生关系。
+尤其要区分 Top K 和 Similarity Threshold：前者控制数量，后者控制最低相关性；同时理解 Chunk Size × Top K 会共同决定 Retrieval Context 规模，并提前建立“Retrieve 多一些 → Rerank → Final Context 少一些”的工程直觉。
 
-Node 050 的 200 / 500 / 1000 Token 实验目前仍未执行，继续保留为待实践项。Node 052 理解后进入 Node 053「Top K」。
+Node 050 的 200 / 500 / 1000 Token 实验目前仍未执行，继续保留为待实践项。Node 053 理解后进入 Node 054「Keyword Search」。
 
 Node 042 World Archive 暂缓但不取消；后续有项目动力时再回来继续 JSON 数据加载、第一个查询 Tool、Dispatcher 与 Agent Loop。
 
 ---
 
 ## 最近进度
+
+### 2026-12-11
+
+- 用户完成 Node 052「Metadata Filter」的理论学习并进入 Node 053「Top K」
+- 已生成 `053-1 - Top K 到底是什么？.md`，重点解释 Top K 是按相关性排序后保留前 K 个 Retrieval Result
+- 重点说明 K 太小会造成漏召回，K 太大会增加 Context Noise、Prompt Token、Latency 与 Cost；补充 Top K 与 Chunk Size、Similarity Threshold、Metadata Filter 的关系
+- 提前引入 Retrieval K / Final Context K 的区别，以及后续 Rerank 常见的“先多召回，再精排后少量送入 LLM”模式
+- 当前学习状态切换为 Node 053；下一节点为 Node 054「Keyword Search」
 
 ### 2026-12-11
 
