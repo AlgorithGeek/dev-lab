@@ -17,8 +17,8 @@
 ```text
 状态：🟡 学习中
 阶段：Phase 3 / RAG（Phase 2 的 Node 042 项目暂缓，尚未完成）
-当前节点：Node 050 - Chunk Size 实验
-当前笔记：049-1 已读完并完成当前学习范围；050-1「Chunk Size 实验」已生成，实验方案已准备但尚未实际运行；Node 042 World Archive 保留，后续有项目动力时继续
+当前节点：Node 051 - Metadata
+当前笔记：050-1「Chunk Size 实验」方案已准备但尚未实际运行，当前按学习节奏暂缓实验；051-1「Metadata 到底是什么？」已生成，待阅读与理解；Node 042 World Archive 保留，后续有项目动力时继续
 
 主项目：projects/agent-learning-lab
 项目状态：保留为长期 Agent 实验项目
@@ -119,7 +119,11 @@ API 风格：OpenAI-compatible
 - 🟡 Node 050：Chunk Size 实验
   - 已生成 `050-1 - Chunk Size 实验.md`
   - 已准备 200 / 500 / 1000 Token 三组对照实验方案，要求固定文档、Embedding Model、Top-K、Overlap 与 Query Set，只改变 Chunk Size
-  - 当前状态：实验方案已准备，尚未实际运行；Hit / Rank / Completeness / Noise / Context Tokens 等结果均待实测填写
+  - 当前状态：实验方案已准备但尚未实际运行；按用户当前学习节奏暂缓，不标记完成，Hit / Rank / Completeness / Noise / Context Tokens 等结果仍待实测
+- 🟡 Node 051：Metadata
+  - 已生成 `051-1 - Metadata 到底是什么？.md`
+  - 当前状态：笔记已准备，待用户阅读、提问与确认理解
+  - 重点理解 Metadata 作为 Chunk 的结构化附加信息，如何支撑 Filter、Permission、Version、Citation、Update/Delete 与 Debug
 
 ---
 
@@ -289,17 +293,23 @@ API 风格：OpenAI-compatible
 
 ## 下一步
 
-> **Node 050：Chunk Size 实验**
+> **Node 051：Metadata**
 
-先阅读 `notes/03-RAG/050-1 - Chunk Size 实验.md`，按同一文档、同一 Query Set、同一 Embedding Model、同一 Top-K 与同一 Overlap 的控制变量方式，对比 200 / 500 / 1000 Token 三种 Chunk Size。重点观察 Correct Chunk Hit、Best Rank、Completeness、Noise 与 Retrieved Context Tokens。
+先阅读 `notes/03-RAG/051-1 - Metadata 到底是什么？.md`，重点理解 Chunk 为什么除了 Text + Vector 还需要 documentId、title、section、platform、version、tenantId、sourceUrl、updatedAt 等结构化信息，以及这些字段如何支撑 Filter、权限、版本、引用、更新 / 删除与 Debug。
 
-当前只完成实验设计，真实 Retrieval 尚未执行；实验结果不得提前填写。完成实测后再进入 Node 051「Metadata」。
+Node 050 的 200 / 500 / 1000 Token 实验目前仍未执行，保留为待实践项，不因为进入 Node 051 而视为完成。Node 051 理解后进入 Node 052「Metadata Filter」。
 
 Node 042 World Archive 暂缓但不取消；后续有项目动力时再回来继续 JSON 数据加载、第一个查询 Tool、Dispatcher 与 Agent Loop。
 
 ---
 
 ## 最近进度
+
+### 2026-12-11
+
+- Node 050「Chunk Size 实验」已完成实验方案设计，但 200 / 500 / 1000 Token 的真实 Chunking / Embedding / Retrieval 对比仍未执行；按用户当前学习节奏暂缓，不标记完成
+- 用户继续进入下一理论节点，已生成 Node 051「Metadata 到底是什么？」
+- 当前学习状态切换为 Node 051；重点掌握 Chunk Metadata 如何支撑 Filter、权限、多租户隔离、版本、Source Citation、数据更新 / 删除与 Debug
 
 ### 2026-12-11
 
