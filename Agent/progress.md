@@ -17,8 +17,8 @@
 ```text
 状态：🟡 学习中
 阶段：Phase 3 / RAG（Phase 2 的 Node 042 项目暂缓，尚未完成）
-当前节点：Node 051 - Metadata
-当前笔记：050-1「Chunk Size 实验」方案已准备但尚未实际运行，当前按学习节奏暂缓实验；051-1「Metadata 到底是什么？」已生成，待阅读与理解；Node 042 World Archive 保留，后续有项目动力时继续
+当前节点：Node 052 - Metadata Filter
+当前笔记：050-1「Chunk Size 实验」方案已准备但尚未实际运行，当前按学习节奏暂缓实验；051-1「Metadata 到底是什么？」已读完并进入下一节点；052-1「Metadata Filter 到底是什么？」已生成，待阅读与理解；Node 042 World Archive 保留，后续有项目动力时继续
 
 主项目：projects/agent-learning-lab
 项目状态：保留为长期 Agent 实验项目
@@ -120,10 +120,14 @@ API 风格：OpenAI-compatible
   - 已生成 `050-1 - Chunk Size 实验.md`
   - 已准备 200 / 500 / 1000 Token 三组对照实验方案，要求固定文档、Embedding Model、Top-K、Overlap 与 Query Set，只改变 Chunk Size
   - 当前状态：实验方案已准备但尚未实际运行；按用户当前学习节奏暂缓，不标记完成，Hit / Rank / Completeness / Noise / Context Tokens 等结果仍待实测
-- 🟡 Node 051：Metadata
-  - 已生成 `051-1 - Metadata 到底是什么？.md`
+- ✅ Node 051：Metadata
+  - 已读完 `051-1 - Metadata 到底是什么？.md` 并进入下一节点
+  - 已理解 Metadata 是附着在 Chunk 上的结构化信息，可用于 Filter、Permission、Version、Citation、Update/Delete 与 Debug
+  - 已理解 Metadata 与 Embedding 的职责不同：前者提供精确结构化约束，后者负责语义表示
+- 🟡 Node 052：Metadata Filter
+  - 已生成 `052-1 - Metadata Filter 到底是什么？.md`
   - 当前状态：笔记已准备，待用户阅读、提问与确认理解
-  - 重点理解 Metadata 作为 Chunk 的结构化附加信息，如何支撑 Filter、Permission、Version、Citation、Update/Delete 与 Debug
+  - 重点理解 Filter 与 Vector Search 的分工、业务 Filter 与权限 Filter 的区别、可信 Application Context、安全边界、Pre-filter / Post-filter、Filter 对 Recall / Top K / Debug 的影响
 
 ---
 
@@ -293,11 +297,13 @@ API 风格：OpenAI-compatible
 
 ## 下一步
 
-> **Node 051：Metadata**
+> **Node 052：Metadata Filter**
 
-先阅读 `notes/03-RAG/051-1 - Metadata 到底是什么？.md`，重点理解 Chunk 为什么除了 Text + Vector 还需要 documentId、title、section、platform、version、tenantId、sourceUrl、updatedAt 等结构化信息，以及这些字段如何支撑 Filter、权限、版本、引用、更新 / 删除与 Debug。
+先阅读 `notes/03-RAG/052-1 - Metadata Filter 到底是什么？.md`，重点理解 Metadata Filter 是给语义检索增加结构化精确约束：业务 Filter 用于缩小范围、提高相关性，权限 Filter 则用于建立租户 / 用户 / 部门的安全边界。
 
-Node 050 的 200 / 500 / 1000 Token 实验目前仍未执行，保留为待实践项，不因为进入 Node 051 而视为完成。Node 051 理解后进入 Node 052「Metadata Filter」。
+尤其要记住：`tenantId`、权限等安全条件必须来自可信 Application Context，而不能交给 LLM 或前端自由决定；同时理解 Filter 过严会降低 Recall，并会和 Top K 的实际结果数量发生关系。
+
+Node 050 的 200 / 500 / 1000 Token 实验目前仍未执行，继续保留为待实践项。Node 052 理解后进入 Node 053「Top K」。
 
 Node 042 World Archive 暂缓但不取消；后续有项目动力时再回来继续 JSON 数据加载、第一个查询 Tool、Dispatcher 与 Agent Loop。
 
@@ -305,6 +311,13 @@ Node 042 World Archive 暂缓但不取消；后续有项目动力时再回来继
 
 ## 最近进度
 
+### 2026-12-11
+
+- 用户进入 Node 052「Metadata Filter」；Node 051「Metadata」按当前理论学习范围完成
+- 已生成 `052-1 - Metadata Filter 到底是什么？.md`，用 SQL `WHERE` 类比解释 Filter 与 Vector Similarity 的分工
+- 重点区分业务相关性 Filter 与安全 / 权限 Filter，并强调 tenantId、userId、permission 等条件必须来自可信 Application Context，而不是 LLM 或用户可控输入
+- 补充 Pre-filter / Post-filter、Filter 过严导致 Recall 下降、与 Top K 的关系，以及 Retrieval Debug 时必须检查实际生效的 Filter
+- 当前学习状态切换为 Node 052；下一节点为 Node 053「Top K」
 ### 2026-12-11
 
 - Node 050「Chunk Size 实验」已完成实验方案设计，但 200 / 500 / 1000 Token 的真实 Chunking / Embedding / Retrieval 对比仍未执行；按用户当前学习节奏暂缓，不标记完成
