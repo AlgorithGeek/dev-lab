@@ -17,8 +17,8 @@
 ```text
 状态：🟡 学习中
 阶段：Phase 3 / RAG（Phase 2 的 Node 042 项目暂缓，尚未完成）
-当前节点：Node 049 - Chunking
-当前笔记：048-1 已读完并完成当前学习范围；049-1「Chunking 到底是什么？」已生成，待阅读与理解；Node 042 World Archive 保留，后续有项目动力时继续
+当前节点：Node 050 - Chunk Size 实验
+当前笔记：049-1 已读完并完成当前学习范围；050-1「Chunk Size 实验」已生成，实验方案已准备但尚未实际运行；Node 042 World Archive 保留，后续有项目动力时继续
 
 主项目：projects/agent-learning-lab
 项目状态：保留为长期 Agent 实验项目
@@ -112,10 +112,14 @@ API 风格：OpenAI-compatible
   - 已读完 `048-1 - Vector Database 到底是什么？.md`
   - 已理解 Vector / Vector Store / Vector Database 的区别，以及向量数据库在 RAG 中承担 Store / Index / Similarity Search / Filter / Top-K 的基础设施角色
   - 已理解 ANN / Vector Index 的必要性，但 HNSW / IVF / PQ 等底层算法继续按 Agent Engineer 学习边界视为黑盒
-- 🟡 Node 049：Chunking
-  - 已生成 `049-1 - Chunking 到底是什么？.md`
-  - 当前状态：笔记已准备，待用户阅读、提问与确认理解
-  - 本节点为 RAG 工程核心节点，重点理解 Chunk Size、Overlap、Semantic Chunking，以及语义完整性与检索精确度之间的权衡
+- ✅ Node 049：Chunking
+  - 已读完 `049-1 - Chunking 到底是什么？.md`
+  - 已理解 Chunking 是把大文档拆成可独立检索知识单元的过程，并掌握 Chunk 太大 / 太小的主要问题
+  - 已理解 Chunk Size、Overlap、Semantic Chunking，以及语义完整性、检索精确度、Context Noise 与 Token Cost 之间的权衡
+- 🟡 Node 050：Chunk Size 实验
+  - 已生成 `050-1 - Chunk Size 实验.md`
+  - 已准备 200 / 500 / 1000 Token 三组对照实验方案，要求固定文档、Embedding Model、Top-K、Overlap 与 Query Set，只改变 Chunk Size
+  - 当前状态：实验方案已准备，尚未实际运行；Hit / Rank / Completeness / Noise / Context Tokens 等结果均待实测填写
 
 ---
 
@@ -285,17 +289,24 @@ API 风格：OpenAI-compatible
 
 ## 下一步
 
-> **Node 049：Chunking**
+> **Node 050：Chunk Size 实验**
 
-先阅读 `notes/03-RAG/049-1 - Chunking 到底是什么？.md`，重点理解为什么不能把整本大文档只做一次 Embedding、Chunk 太大 / 太小各自会造成什么问题，以及 Chunk Size、Overlap、Semantic Chunking 如何共同影响 Retrieval Quality、Context Noise 与 Token Cost。
+先阅读 `notes/03-RAG/050-1 - Chunk Size 实验.md`，按同一文档、同一 Query Set、同一 Embedding Model、同一 Top-K 与同一 Overlap 的控制变量方式，对比 200 / 500 / 1000 Token 三种 Chunk Size。重点观察 Correct Chunk Hit、Best Rank、Completeness、Noise 与 Retrieved Context Tokens。
 
-Node 049 理解后进入 Node 050「Chunk Size 实验」，用 200 / 500 / 1000 Token 的固定对比把 Chunking Strategy 与实际 Retrieval Quality 连起来。
+当前只完成实验设计，真实 Retrieval 尚未执行；实验结果不得提前填写。完成实测后再进入 Node 051「Metadata」。
 
 Node 042 World Archive 暂缓但不取消；后续有项目动力时再回来继续 JSON 数据加载、第一个查询 Tool、Dispatcher 与 Agent Loop。
 
 ---
 
 ## 最近进度
+
+### 2026-12-11
+
+- 用户已读完 Node 049「Chunking 到底是什么？」并进入 Node 050「Chunk Size 实验」
+- 已生成 `050-1 - Chunk Size 实验.md`，设计 200 / 500 / 1000 Token 三组控制变量实验
+- 实验要求固定原始文档、Embedding Model、Similarity Metric、Top-K、Overlap 与 Query Set，只改变 Chunk Size；主要观察 Hit / Rank / Completeness / Noise / Context Tokens
+- 当前仅完成实验方案，尚未运行真实 Chunking / Embedding / Retrieval，不记录任何虚构实验结论
 
 ### 2026-12-10
 
