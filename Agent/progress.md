@@ -17,8 +17,8 @@
 ```text
 状态：🟡 学习中
 阶段：Phase 3 / RAG（Phase 2 的 Node 042 项目暂缓，尚未完成）
-当前节点：Node 056 - Query Rewrite
-当前笔记：050-1「Chunk Size 实验」方案已准备但尚未实际运行，当前按学习节奏暂缓实验；055-1「Hybrid Search 到底是什么？」已读完并进入下一节点；056-1「Query Rewrite 到底是什么？」已生成，待阅读与理解；Node 042 World Archive 保留，后续有项目动力时继续
+当前节点：Node 057 - Multi Query
+当前笔记：050-1「Chunk Size 实验」方案已准备但尚未实际运行，当前按学习节奏暂缓实验；056-1「Query Rewrite 到底是什么？」已读完并进入下一节点；057-1「Multi Query 到底是什么？」已生成，待阅读与理解；Node 042 World Archive 保留，后续有项目动力时继续
 
 主项目：projects/agent-learning-lab
 项目状态：保留为长期 Agent 实验项目
@@ -141,10 +141,14 @@ API 风格：OpenAI-compatible
   - 已读完 `055-1 - Hybrid Search 到底是什么？.md` 并进入下一节点
   - 已理解 Vector Search + BM25 的多路召回、去重与 Fusion，以及 Semantic Signal / Lexical Signal 的互补关系
   - 已理解不同 Retrieval 的原始 Score 通常不能直接比较，Score Fusion 往往需要 Normalization，Rank Fusion / RRF 更关注排名；并区分 Hybrid Search 与 Rerank 的职责
-- 🟡 Node 056：Query Rewrite
-  - 已生成 `056-1 - Query Rewrite 到底是什么？.md`
+- ✅ Node 056：Query Rewrite
+  - 已读完 `056-1 - Query Rewrite 到底是什么？.md` 并进入下一节点
+  - 已理解 User Query 与 Retrieval Query 可以不同，多轮对话中的省略 / 指代可以结合必要 Chat History 改写成 Standalone Query
+  - 已理解 Rewrite 只能补上下文、不能编造事实，并区分 Query Rewrite、Metadata Filter、Multi Query 与 Rerank 的职责
+- 🟡 Node 057：Multi Query
+  - 已生成 `057-1 - Multi Query 到底是什么？.md`
   - 当前状态：笔记已准备，待用户阅读、提问与确认理解
-  - 重点理解 User Query 与 Retrieval Query 可以不同，多轮对话中的省略 / 指代如何改写成 Standalone Query，以及 Rewrite 不能编造事实、与 Metadata Filter / Multi Query / Rerank 的职责边界
+  - 重点理解一个问题如何生成多个不同搜索角度的 Query，提高 Recall；以及 Merge / Deduplicate、Query Drift、并行 Retrieval、Noise / Latency / Cost、与 Hybrid Search / Fusion / Rerank 的组合关系
 
 ---
 
@@ -314,19 +318,27 @@ API 风格：OpenAI-compatible
 
 ## 下一步
 
-> **Node 056：Query Rewrite**
+> **Node 057：Multi Query**
 
-先阅读 `notes/03-RAG/056-1 - Query Rewrite 到底是什么？.md`，重点理解 User Query 不一定适合直接检索：多轮对话中的“那昨天呢？ / Meta 呢？ / 它呢？”需要结合必要 Chat History 改写成独立、明确、可直接 Retrieval 的 Standalone Query。
+先阅读 `notes/03-RAG/057-1 - Multi Query 到底是什么？.md`，重点理解 Multi Query 不是简单生成几条近义句，而是为同一个问题生成多个真正不同的搜索角度，从而提高 Recall。
 
-尤其要记住：Rewrite 的目标是提升 Searchability，不是改变用户意图；可以补上下文，但不能编造不存在的 campaignId、版本、实体等事实。还要区分 Query Rewrite 与 Metadata Filter：前者改搜索文本，后者负责结构化范围与权限约束。
+尤其要掌握：多个 Query 分别 Retrieval 后要 Merge + Deduplicate；同一个 Chunk 被多条 Query 同时命中可以作为相关性信号；同时 Multi Query 会增加 Noise、Latency 和 Cost，所以 Query 数量不是越多越好，还要防止 Query Drift。它常和 Hybrid Search、Fusion、Rerank 组合使用。
 
-Node 050 的 200 / 500 / 1000 Token 实验目前仍未执行，继续保留为待实践项。Node 056 理解后进入 Node 057「Multi Query」。
+Node 050 的 200 / 500 / 1000 Token 实验目前仍未执行，继续保留为待实践项。Node 057 理解后进入 Node 058「Rerank」。
 
 Node 042 World Archive 暂缓但不取消；后续有项目动力时再回来继续 JSON 数据加载、第一个查询 Tool、Dispatcher 与 Agent Loop。
 
 ---
 
 ## 最近进度
+
+### 2026-12-15
+
+- 用户完成 Node 056「Query Rewrite」的理论学习并进入 Node 057「Multi Query」
+- 已生成 `057-1 - Multi Query 到底是什么？.md`，重点解释一个问题如何生成多个不同搜索角度的 Retrieval Query，再分别检索并合并结果以提高 Recall
+- 明确区分 Query Rewrite 与 Multi Query：前者把一个 Query 改完整，后者从一个问题生成多个搜索视角；补充 Merge / Deduplicate、重复命中信号、Query Drift 与 Query 数量边界
+- 结合 Hybrid Search、Fusion、Top K 与并行 Retrieval 说明 Multi Query 的真实工程形态，并强调它会增加 Noise、Latency、Search QPS 与 Cost
+- 当前学习状态切换为 Node 057；下一节点为 Node 058「Rerank」
 
 ### 2026-12-15
 
