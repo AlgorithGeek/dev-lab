@@ -17,8 +17,8 @@
 ```text
 状态：🟡 学习中
 阶段：Phase 3 / RAG（Phase 2 的 Node 042 项目暂缓，尚未完成）
-当前节点：Node 060 - RAG 数据更新
-当前笔记：050-1「Chunk Size 实验」方案已准备但尚未实际运行，当前按学习节奏暂缓实验；059-1「Source Citation 到底是什么？」已读完并进入下一节点；060-1「RAG 数据更新到底怎么做？」已生成，待阅读与理解；Node 042 World Archive 保留，后续有项目动力时继续
+当前节点：Node 061 - RAG 权限
+当前笔记：050-1「Chunk Size 实验」方案已准备但尚未实际运行，当前按学习节奏暂缓实验；060-1「RAG 数据更新到底怎么做？」已读完并进入下一节点；061-1「RAG 权限到底怎么做？」已生成，待阅读与理解；Node 042 World Archive 保留，后续有项目动力时继续
 
 主项目：projects/agent-learning-lab
 项目状态：保留为长期 Agent 实验项目
@@ -157,10 +157,14 @@ API 风格：OpenAI-compatible
   - 已读完 `059-1 - Source Citation 到底是什么？.md` 并进入下一节点
   - 已理解 Citation 必须基于真实 Source Metadata，而不是让 LLM 自由生成文档名、页码或 URL
   - 已理解 documentId / chunkId / page / section / url 需要从 Indexing 贯穿 Retrieval / Rerank / Context Builder，并掌握 Citation Mapping、Validation、Grounding 与权限边界
-- 🟡 Node 060：RAG 数据更新
-  - 已生成 `060-1 - RAG 数据更新到底怎么做？.md`
+- ✅ Node 060：RAG 数据更新
+  - 已读完 `060-1 - RAG 数据更新到底怎么做？.md` 并进入下一节点
+  - 已理解 Source 更新后 Chunk / Vector / Metadata / Keyword Index 必须同步，以及 Stale Chunk、Content Hash、Upsert、旧 Chunk 清理、Version / Index State 与最终一致性
+  - 已理解 Embedding Model / Chunking Strategy 变化通常需要 Reindex，并建立 Build New Index → Evaluation → Atomic Switch → Rollback 的迁移思路
+- 🟡 Node 061：RAG 权限
+  - 已生成 `061-1 - RAG 权限到底怎么做？.md`
   - 当前状态：笔记已准备，待用户阅读、提问与确认理解
-  - 重点理解新增 / 修改 / 删除文档时 Chunk、Vector、Metadata、Keyword Index 的同步；Content Hash、Upsert、旧 Chunk 清理、Version / Index State、Embedding / Chunking 变更后的 Reindex，以及双索引切换与最终一致性
+  - 重点理解 Permission Filter 必须发生在 Retrieval 之前；tenantId / userId / role / permission 来自可信 Application Context；并覆盖 Multi Query / Hybrid / Rerank / Citation / Cache / Log 的完整权限边界
 
 ---
 
@@ -330,19 +334,27 @@ API 风格：OpenAI-compatible
 
 ## 下一步
 
-> **Node 060：RAG 数据更新**
+> **Node 061：RAG 权限**
 
-先阅读 `notes/03-RAG/060-1 - RAG 数据更新到底怎么做？.md`，重点理解 RAG Index 是 Source 的派生数据：原始文档新增、修改或删除时，Chunk、Embedding Vector、Keyword Index、Metadata 与 Citation Mapping 都必须保持同步，否则会出现 Stale Chunk 和旧知识继续被召回。
+先阅读 `notes/03-RAG/061-1 - RAG 权限到底怎么做？.md`，重点理解权限不是 Prompt 约束，而是 Application 强制的数据边界：无权限 Chunk 应在 Retrieval 之前就通过可信 Permission Filter 排除，不能先进入 Context 再让 LLM“不要透露”。
 
-尤其要掌握 Content Hash、Document-level Reindex、Incremental Update、Upsert 与旧 Chunk 删除的区别；Embedding Model 或 Chunking Strategy 更换通常意味着 Reindex。对于较大迁移，建立“Build New Index → Evaluation → Atomic Switch → Rollback”的可靠性思路，并用 sourceVersion / indexedVersion / status 管理最终一致性。
+尤其要掌握 tenantId / userId / role / permission 必须来自 JWT / Session / Security Context 等可信 Application Context，不能被用户文本、前端参数或 LLM 覆盖；同时 Multi Query、Vector Search、BM25、Hybrid Search、Rerank、Citation、Cache 和日志都要处于同一权限边界，并在权限系统异常时优先 Fail Closed。
 
-Node 050 的 200 / 500 / 1000 Token 实验目前仍未执行，继续保留为待实践项。Node 060 理解后进入 Node 061「RAG 权限」。
+Node 050 的 200 / 500 / 1000 Token 实验目前仍未执行，继续保留为待实践项。Node 061 理解后进入 Node 062「RAG Evaluation」。
 
 Node 042 World Archive 暂缓但不取消；后续有项目动力时再回来继续 JSON 数据加载、第一个查询 Tool、Dispatcher 与 Agent Loop。
 
 ---
 
 ## 最近进度
+
+### 2026-12-15
+
+- 用户完成 Node 060「RAG 数据更新」的理论学习并进入 Node 061「RAG 权限」
+- 已生成 `061-1 - RAG 权限到底怎么做？.md`，核心原则是“无权限数据不能进入 Retrieval Result，更不能进入 LLM Context”
+- 重点区分 Security Filter 与 Business Filter，并明确 tenantId / userId / role / permission 必须来自可信 Application Context，不能由用户、前端或 LLM 决定
+- 补充 RBAC / ABAC / ACL、Pre-filter、Fail Closed、逻辑 / 物理隔离，以及 Multi Query / Hybrid / Rerank / Citation / Cache / Log 的权限旁路风险
+- 当前学习状态切换为 Node 061；下一节点为 Node 062「RAG Evaluation」
 
 ### 2026-12-15
 
