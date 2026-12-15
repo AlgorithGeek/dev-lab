@@ -17,8 +17,8 @@
 ```text
 状态：🟡 学习中
 阶段：Phase 3 / RAG（Phase 2 的 Node 042 项目暂缓，尚未完成）
-当前节点：Node 054 - Keyword Search
-当前笔记：050-1「Chunk Size 实验」方案已准备但尚未实际运行，当前按学习节奏暂缓实验；053-1「Top K 到底是什么？」已读完并进入下一节点；054-1「Keyword Search 到底是什么？」已生成，待阅读与理解；Node 042 World Archive 保留，后续有项目动力时继续
+当前节点：Node 055 - Hybrid Search
+当前笔记：050-1「Chunk Size 实验」方案已准备但尚未实际运行，当前按学习节奏暂缓实验；054-1「Keyword Search 到底是什么？」已读完并进入下一节点；055-1「Hybrid Search 到底是什么？」已生成，待阅读与理解；Node 042 World Archive 保留，后续有项目动力时继续
 
 主项目：projects/agent-learning-lab
 项目状态：保留为长期 Agent 实验项目
@@ -133,10 +133,14 @@ API 风格：OpenAI-compatible
   - 已读完 `053-1 - Top K 到底是什么？.md` 并进入下一节点
   - 已理解 Top K 是按相关性排序后保留前 K 个结果；K 太小容易漏召回，K 太大容易增加 Context Noise
   - 已理解 Top K 与 Chunk Size、Prompt Token、Latency、Cost、Similarity Threshold、Metadata Filter、Rerank 和 Evaluation 的关系
-- 🟡 Node 054：Keyword Search
-  - 已生成 `054-1 - Keyword Search 到底是什么？.md`
+- ✅ Node 054：Keyword Search
+  - 已读完 `054-1 - Keyword Search 到底是什么？.md` 并进入下一节点
+  - 已理解 Vector Search 负责语义匹配，Keyword Search / BM25 负责词面匹配，两者是互补关系
+  - 已理解 TF / IDF / BM25 的应用工程直觉、Inverted Index 的基本作用，以及错误码、ID、API 名、字段名、专有名词等精确 Token 为什么更适合关键词检索
+- 🟡 Node 055：Hybrid Search
+  - 已生成 `055-1 - Hybrid Search 到底是什么？.md`
   - 当前状态：笔记已准备，待用户阅读、提问与确认理解
-  - 重点理解 Vector Search 与 Keyword Search 的互补关系、TF / IDF / BM25 的工程直觉、Inverted Index 的基本概念，以及错误码、ID、API 名、字段名等精确 Token 为什么更适合关键词检索
+  - 重点理解 Vector Search + BM25 的多路召回、去重与 Fusion，以及 Score Fusion / Normalization、Rank Fusion / RRF、Hybrid Search 与 Rerank 的区别和 Evaluation 边界
 
 ---
 
@@ -306,19 +310,27 @@ API 风格：OpenAI-compatible
 
 ## 下一步
 
-> **Node 054：Keyword Search**
+> **Node 055：Hybrid Search**
 
-先阅读 `notes/03-RAG/054-1 - Keyword Search 到底是什么？.md`，重点理解 Vector Search 负责语义相似，Keyword Search 负责词面匹配；错误码、ID、API 名、字段名、版本号和专有名词等精确 Token 往往更适合关键词检索。
+先阅读 `notes/03-RAG/055-1 - Hybrid Search 到底是什么？.md`，重点理解 Hybrid Search 不是简单地“把两边结果拼起来”，而是让 Vector Search 与 BM25 分别召回候选，再经过去重与 Fusion 形成统一 Ranking。
 
-TF-IDF 与 BM25 当前只掌握工程直觉，不深入公式：TF 看词在当前文档中的出现情况，IDF 体现词在整个语料中的区分度，BM25 是成熟经典的关键词 Ranking 方法；同时知道 Keyword Search 通常依赖 Inverted Index。
+当前只掌握工程直觉：不同 Retrieval 的原始 Score 通常不能直接比较；Score Fusion 往往需要 Normalization，Rank Fusion 更关注排名；RRF 是经典的 Rank Fusion 方法。还要区分 Hybrid Search 与 Rerank：前者负责多路召回和融合，后者负责对候选做更精细的重排序。
 
-Node 050 的 200 / 500 / 1000 Token 实验目前仍未执行，继续保留为待实践项。Node 054 理解后进入 Node 055「Hybrid Search」，把 Vector Search 与 BM25 正式组合起来。
+Node 050 的 200 / 500 / 1000 Token 实验目前仍未执行，继续保留为待实践项。Node 055 理解后进入 Node 056「Query Rewrite」。
 
 Node 042 World Archive 暂缓但不取消；后续有项目动力时再回来继续 JSON 数据加载、第一个查询 Tool、Dispatcher 与 Agent Loop。
 
 ---
 
 ## 最近进度
+
+### 2026-12-15
+
+- 用户完成 Node 054「Keyword Search」的理论学习并进入 Node 055「Hybrid Search」
+- 已生成 `055-1 - Hybrid Search 到底是什么？.md`，把 Vector Search 与 BM25 正式组合为多路 Retrieval
+- 重点讲解多路召回、去重、Fusion，以及为什么不同 Retrieval 的原始 Score 通常不能直接相加；引入 Score Normalization、Rank Fusion 与 RRF 的应用工程直觉
+- 明确区分 Hybrid Search 与 Rerank：前者负责多路召回和融合，后者负责对候选做更精细的重新排序
+- 当前学习状态切换为 Node 055；下一节点为 Node 056「Query Rewrite」
 
 ### 2026-12-15
 
