@@ -17,8 +17,8 @@
 ```text
 状态：🟡 学习中
 阶段：Phase 3 / RAG（Phase 2 的 Node 042 项目暂缓，尚未完成）
-当前节点：Node 053 - Top K
-当前笔记：050-1「Chunk Size 实验」方案已准备但尚未实际运行，当前按学习节奏暂缓实验；052-1「Metadata Filter 到底是什么？」已读完并进入下一节点；053-1「Top K 到底是什么？」已生成，待阅读与理解；Node 042 World Archive 保留，后续有项目动力时继续
+当前节点：Node 054 - Keyword Search
+当前笔记：050-1「Chunk Size 实验」方案已准备但尚未实际运行，当前按学习节奏暂缓实验；053-1「Top K 到底是什么？」已读完并进入下一节点；054-1「Keyword Search 到底是什么？」已生成，待阅读与理解；Node 042 World Archive 保留，后续有项目动力时继续
 
 主项目：projects/agent-learning-lab
 项目状态：保留为长期 Agent 实验项目
@@ -129,10 +129,14 @@ API 风格：OpenAI-compatible
   - 已理解 Filter 与 Vector Search 的分工：Filter 负责结构化精确约束，Similarity 负责候选相关性排序
   - 已理解业务 Filter 与权限 Filter 的区别，以及 tenantId / permission 等安全条件必须来自可信 Application Context
   - 已理解 Pre-filter / Post-filter 的基本概念，以及 Filter 过严可能降低 Recall、影响最终 Top K 数量
-- 🟡 Node 053：Top K
-  - 已生成 `053-1 - Top K 到底是什么？.md`
+- ✅ Node 053：Top K
+  - 已读完 `053-1 - Top K 到底是什么？.md` 并进入下一节点
+  - 已理解 Top K 是按相关性排序后保留前 K 个结果；K 太小容易漏召回，K 太大容易增加 Context Noise
+  - 已理解 Top K 与 Chunk Size、Prompt Token、Latency、Cost、Similarity Threshold、Metadata Filter、Rerank 和 Evaluation 的关系
+- 🟡 Node 054：Keyword Search
+  - 已生成 `054-1 - Keyword Search 到底是什么？.md`
   - 当前状态：笔记已准备，待用户阅读、提问与确认理解
-  - 重点理解 K 太小造成漏召回、K 太大造成 Context Noise，以及 Top K 与 Chunk Size、Token Cost、Threshold、Metadata Filter、Rerank 和 Evaluation 的关系
+  - 重点理解 Vector Search 与 Keyword Search 的互补关系、TF / IDF / BM25 的工程直觉、Inverted Index 的基本概念，以及错误码、ID、API 名、字段名等精确 Token 为什么更适合关键词检索
 
 ---
 
@@ -302,19 +306,27 @@ API 风格：OpenAI-compatible
 
 ## 下一步
 
-> **Node 053：Top K**
+> **Node 054：Keyword Search**
 
-先阅读 `notes/03-RAG/053-1 - Top K 到底是什么？.md`，重点理解 Top K 是“按相关性排序后保留前 K 个结果”，以及 K 太小容易漏掉正确知识、K 太大容易增加 Context Noise、Prompt Token、Latency 与 Cost。
+先阅读 `notes/03-RAG/054-1 - Keyword Search 到底是什么？.md`，重点理解 Vector Search 负责语义相似，Keyword Search 负责词面匹配；错误码、ID、API 名、字段名、版本号和专有名词等精确 Token 往往更适合关键词检索。
 
-尤其要区分 Top K 和 Similarity Threshold：前者控制数量，后者控制最低相关性；同时理解 Chunk Size × Top K 会共同决定 Retrieval Context 规模，并提前建立“Retrieve 多一些 → Rerank → Final Context 少一些”的工程直觉。
+TF-IDF 与 BM25 当前只掌握工程直觉，不深入公式：TF 看词在当前文档中的出现情况，IDF 体现词在整个语料中的区分度，BM25 是成熟经典的关键词 Ranking 方法；同时知道 Keyword Search 通常依赖 Inverted Index。
 
-Node 050 的 200 / 500 / 1000 Token 实验目前仍未执行，继续保留为待实践项。Node 053 理解后进入 Node 054「Keyword Search」。
+Node 050 的 200 / 500 / 1000 Token 实验目前仍未执行，继续保留为待实践项。Node 054 理解后进入 Node 055「Hybrid Search」，把 Vector Search 与 BM25 正式组合起来。
 
 Node 042 World Archive 暂缓但不取消；后续有项目动力时再回来继续 JSON 数据加载、第一个查询 Tool、Dispatcher 与 Agent Loop。
 
 ---
 
 ## 最近进度
+
+### 2026-12-15
+
+- 用户完成 Node 053「Top K」的理论学习并进入 Node 054「Keyword Search」
+- 已生成 `054-1 - Keyword Search 到底是什么？.md`，重点解释 Keyword Search 与 Vector Search 的根本区别：前者基于词面 / lexical signal，后者基于语义 / semantic signal
+- 用错误码、ID、API 名、字段名、Java 异常名等场景解释为什么 Vector Search 不能完全替代关键词搜索
+- TF-IDF 与 BM25 只保留应用工程所需直觉，不要求公式推导；补充 Inverted Index、Tokenizer / Analyzer、Stop Words 等必要概念但不深入底层实现
+- 当前学习状态切换为 Node 054；下一节点为 Node 055「Hybrid Search」
 
 ### 2026-12-11
 
