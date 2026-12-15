@@ -17,8 +17,8 @@
 ```text
 状态：🟡 学习中
 阶段：Phase 3 / RAG（Phase 2 的 Node 042 项目暂缓，尚未完成）
-当前节点：Node 057 - Multi Query
-当前笔记：050-1「Chunk Size 实验」方案已准备但尚未实际运行，当前按学习节奏暂缓实验；056-1「Query Rewrite 到底是什么？」已读完并进入下一节点；057-1「Multi Query 到底是什么？」已生成，待阅读与理解；Node 042 World Archive 保留，后续有项目动力时继续
+当前节点：Node 058 - Rerank
+当前笔记：050-1「Chunk Size 实验」方案已准备但尚未实际运行，当前按学习节奏暂缓实验；057-1「Multi Query 到底是什么？」已读完并进入下一节点；058-1「Rerank 到底是什么？」已生成，待阅读与理解；Node 042 World Archive 保留，后续有项目动力时继续
 
 主项目：projects/agent-learning-lab
 项目状态：保留为长期 Agent 实验项目
@@ -145,10 +145,14 @@ API 风格：OpenAI-compatible
   - 已读完 `056-1 - Query Rewrite 到底是什么？.md` 并进入下一节点
   - 已理解 User Query 与 Retrieval Query 可以不同，多轮对话中的省略 / 指代可以结合必要 Chat History 改写成 Standalone Query
   - 已理解 Rewrite 只能补上下文、不能编造事实，并区分 Query Rewrite、Metadata Filter、Multi Query 与 Rerank 的职责
-- 🟡 Node 057：Multi Query
-  - 已生成 `057-1 - Multi Query 到底是什么？.md`
+- ✅ Node 057：Multi Query
+  - 已读完 `057-1 - Multi Query 到底是什么？.md` 并进入下一节点
+  - 已理解一个问题可以生成多个不同搜索角度的 Query，通过多路 Retrieval 提高 Recall
+  - 已理解 Merge / Deduplicate、Query Drift、并行 Retrieval、Noise / Latency / Cost，以及 Multi Query 与 Hybrid Search / Fusion / Rerank 的组合关系
+- 🟡 Node 058：Rerank
+  - 已生成 `058-1 - Rerank 到底是什么？.md`
   - 当前状态：笔记已准备，待用户阅读、提问与确认理解
-  - 重点理解一个问题如何生成多个不同搜索角度的 Query，提高 Recall；以及 Merge / Deduplicate、Query Drift、并行 Retrieval、Noise / Latency / Cost、与 Hybrid Search / Fusion / Rerank 的组合关系
+  - 重点理解 Retrieval 与 Rerank 的职责边界、Retrieve Top N → Rerank → Final Top K 的两阶段检索、Recall 与 Precision 的关系、Embedding / Cross-Encoder 直觉、Rerank 的成本与权限边界
 
 ---
 
@@ -318,19 +322,27 @@ API 风格：OpenAI-compatible
 
 ## 下一步
 
-> **Node 057：Multi Query**
+> **Node 058：Rerank**
 
-先阅读 `notes/03-RAG/057-1 - Multi Query 到底是什么？.md`，重点理解 Multi Query 不是简单生成几条近义句，而是为同一个问题生成多个真正不同的搜索角度，从而提高 Recall。
+先阅读 `notes/03-RAG/058-1 - Rerank 到底是什么？.md`，重点理解 Retrieval 与 Rerank 是两阶段职责：Retrieval 面向海量数据快速召回候选，更偏 Recall；Rerank 面向少量候选做更精细的 Query-Chunk 相关性判断，更偏 Precision。
 
-尤其要掌握：多个 Query 分别 Retrieval 后要 Merge + Deduplicate；同一个 Chunk 被多条 Query 同时命中可以作为相关性信号；同时 Multi Query 会增加 Noise、Latency 和 Cost，所以 Query 数量不是越多越好，还要防止 Query Drift。它常和 Hybrid Search、Fusion、Rerank 组合使用。
+尤其要掌握典型流程 `Retrieve Top 30 → Rerank → Top 5`，并记住 Reranker 只能重新排序已有候选，无法救回根本没被 Retrieval 召回的 Chunk。Embedding Model 与 Rerank Model 可以不同；Rerank 会增加延迟和成本，并且权限 Filter 必须在 Rerank 前就成立。
 
-Node 050 的 200 / 500 / 1000 Token 实验目前仍未执行，继续保留为待实践项。Node 057 理解后进入 Node 058「Rerank」。
+Node 050 的 200 / 500 / 1000 Token 实验目前仍未执行，继续保留为待实践项。Node 058 理解后进入 Node 059「Source Citation」。
 
 Node 042 World Archive 暂缓但不取消；后续有项目动力时再回来继续 JSON 数据加载、第一个查询 Tool、Dispatcher 与 Agent Loop。
 
 ---
 
 ## 最近进度
+
+### 2026-12-15
+
+- 用户完成 Node 057「Multi Query」的理论学习并进入 Node 058「Rerank」
+- 已生成 `058-1 - Rerank 到底是什么？.md`，重点讲解 Retrieval 与 Rerank 的两阶段职责：前者快速召回、后者精细排序
+- 引入 Retrieve Top N → Rerank → Final Top K、Recall / Precision、Bi-Encoder / Cross-Encoder 的应用工程直觉，并强调 Reranker 不能救回未被召回的 Chunk
+- 补充 Hybrid Search / Multi Query 后接 Rerank、Rerank Score 与 Retrieval Score 保留、失败降级、Latency / Cost、Chunk Size 与权限 Filter 等工程边界
+- 当前学习状态切换为 Node 058；下一节点为 Node 059「Source Citation」
 
 ### 2026-12-15
 
