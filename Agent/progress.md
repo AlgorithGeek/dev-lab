@@ -17,8 +17,8 @@
 ```text
 状态：🟡 学习中
 阶段：Phase 3 / RAG（Phase 2 的 Node 042 项目暂缓，尚未完成）
-当前节点：Node 061 - RAG 权限
-当前笔记：050-1「Chunk Size 实验」方案已准备但尚未实际运行，当前按学习节奏暂缓实验；060-1「RAG 数据更新到底怎么做？」已读完并进入下一节点；061-1「RAG 权限到底怎么做？」已生成，待阅读与理解；Node 042 World Archive 保留，后续有项目动力时继续
+当前节点：Node 062 - RAG Evaluation
+当前笔记：050-1「Chunk Size 实验」方案已准备但尚未实际运行，当前按学习节奏暂缓实验；061-1「RAG 权限到底怎么做？」已读完并进入下一节点；062-1「RAG Evaluation 到底怎么做？」已生成，待阅读与理解；Node 042 World Archive 保留，后续有项目动力时继续
 
 主项目：projects/agent-learning-lab
 项目状态：保留为长期 Agent 实验项目
@@ -161,10 +161,14 @@ API 风格：OpenAI-compatible
   - 已读完 `060-1 - RAG 数据更新到底怎么做？.md` 并进入下一节点
   - 已理解 Source 更新后 Chunk / Vector / Metadata / Keyword Index 必须同步，以及 Stale Chunk、Content Hash、Upsert、旧 Chunk 清理、Version / Index State 与最终一致性
   - 已理解 Embedding Model / Chunking Strategy 变化通常需要 Reindex，并建立 Build New Index → Evaluation → Atomic Switch → Rollback 的迁移思路
-- 🟡 Node 061：RAG 权限
-  - 已生成 `061-1 - RAG 权限到底怎么做？.md`
+- ✅ Node 061：RAG 权限
+  - 已读完 `061-1 - RAG 权限到底怎么做？.md` 并进入下一节点
+  - 已理解 Permission Filter 必须发生在 Retrieval 之前，不能依赖 Prompt 约束 LLM “不要泄露”
+  - 已理解 tenantId / userId / role / permission 必须来自可信 Application Context，并覆盖 Multi Query / Hybrid / Rerank / Citation / Cache / Log 的完整权限边界
+- 🟡 Node 062：RAG Evaluation
+  - 已生成 `062-1 - RAG Evaluation 到底怎么做？.md`
   - 当前状态：笔记已准备，待用户阅读、提问与确认理解
-  - 重点理解 Permission Filter 必须发生在 Retrieval 之前；tenantId / userId / role / permission 来自可信 Application Context；并覆盖 Multi Query / Hybrid / Rerank / Citation / Cache / Log 的完整权限边界
+  - 重点理解固定 Evaluation Set、Retrieval / Answer 分层评估、Hit@K / Recall / Precision / Rank 的工程直觉，以及 Groundedness、Citation、Permission、Latency / Cost 和 Regression Case
 
 ---
 
@@ -334,19 +338,27 @@ API 风格：OpenAI-compatible
 
 ## 下一步
 
-> **Node 061：RAG 权限**
+> **Node 062：RAG Evaluation**
 
-先阅读 `notes/03-RAG/061-1 - RAG 权限到底怎么做？.md`，重点理解权限不是 Prompt 约束，而是 Application 强制的数据边界：无权限 Chunk 应在 Retrieval 之前就通过可信 Permission Filter 排除，不能先进入 Context 再让 LLM“不要透露”。
+先阅读 `notes/03-RAG/062-1 - RAG Evaluation 到底怎么做？.md`，重点建立“先评 Retrieval，再评 Answer”的分层思维：Retrieval 先看 Expected Document / Chunk 有没有进入 Top K、排第几，再看最终答案的 Correctness / Groundedness / Citation 是否可靠。
 
-尤其要掌握 tenantId / userId / role / permission 必须来自 JWT / Session / Security Context 等可信 Application Context，不能被用户文本、前端参数或 LLM 覆盖；同时 Multi Query、Vector Search、BM25、Hybrid Search、Rerank、Citation、Cache 和日志都要处于同一权限边界，并在权限系统异常时优先 Fail Closed。
+尤其要掌握固定 Evaluation Set、Hit@K / Recall / Precision / Expected Rank 的工程直觉，以及每个真实失败 Case 都应该沉淀为 Regression Case；Permission Evaluation 要直接断言 Forbidden Chunk 永不进入 Retrieval Result。Latency / Cost 也属于系统质量的一部分。
 
-Node 050 的 200 / 500 / 1000 Token 实验目前仍未执行，继续保留为待实践项。Node 061 理解后进入 Node 062「RAG Evaluation」。
+Node 050 的 200 / 500 / 1000 Token 实验目前仍未执行，继续保留为待实践项。Node 062 理解后进入 Node 063「Company Knowledge Assistant」RAG 项目，先做最小完整 Vertical Slice，再决定是否加入 Hybrid / Rerank / Rewrite 等高级能力。
 
 Node 042 World Archive 暂缓但不取消；后续有项目动力时再回来继续 JSON 数据加载、第一个查询 Tool、Dispatcher 与 Agent Loop。
 
 ---
 
 ## 最近进度
+
+### 2026-12-15
+
+- 用户完成 Node 061「RAG 权限」的理论学习并进入 Node 062「RAG Evaluation」
+- 已生成 `062-1 - RAG Evaluation 到底怎么做？.md`，重点建立固定测试集与“Retrieval → Answer”分层评估思路
+- 讲解 Hit@K、Recall / Precision、Expected Rank、MRR / NDCG 的工程直觉，并说明如何分别评估 Query Rewrite、Multi Query、Chunk Size、Rerank 与 Embedding 变更
+- 补充 Answer Correctness、Groundedness、Citation Correctness / Completeness、Forbidden Retrieval、安全回归、Latency / Cost、Baseline、LLM-as-Judge 与 Error Analysis
+- 当前学习状态切换为 Node 062；下一节点为 Node 063「Company Knowledge Assistant」RAG 项目
 
 ### 2026-12-15
 
