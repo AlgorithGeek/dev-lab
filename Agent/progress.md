@@ -17,8 +17,8 @@
 ```text
 状态：🟡 学习中
 阶段：Phase 3 / RAG（Phase 2 的 Node 042 项目暂缓，尚未完成）
-当前节点：Node 059 - Source Citation
-当前笔记：050-1「Chunk Size 实验」方案已准备但尚未实际运行，当前按学习节奏暂缓实验；058-1「Rerank 到底是什么？」已读完并进入下一节点；059-1「Source Citation 到底是什么？」已生成，待阅读与理解；Node 042 World Archive 保留，后续有项目动力时继续
+当前节点：Node 060 - RAG 数据更新
+当前笔记：050-1「Chunk Size 实验」方案已准备但尚未实际运行，当前按学习节奏暂缓实验；059-1「Source Citation 到底是什么？」已读完并进入下一节点；060-1「RAG 数据更新到底怎么做？」已生成，待阅读与理解；Node 042 World Archive 保留，后续有项目动力时继续
 
 主项目：projects/agent-learning-lab
 项目状态：保留为长期 Agent 实验项目
@@ -153,10 +153,14 @@ API 风格：OpenAI-compatible
   - 已读完 `058-1 - Rerank 到底是什么？.md` 并进入下一节点
   - 已理解 Retrieval 面向海量数据快速召回、Rerank 面向少量候选精细排序，以及 Retrieve Top N → Rerank → Final Top K 的两阶段检索
   - 已理解 Retrieval 更偏 Recall、Rerank 更偏 Precision；Reranker 无法救回未召回 Chunk，并掌握 Embedding / Cross-Encoder 直觉、Latency / Cost 与权限边界
-- 🟡 Node 059：Source Citation
-  - 已生成 `059-1 - Source Citation 到底是什么？.md`
+- ✅ Node 059：Source Citation
+  - 已读完 `059-1 - Source Citation 到底是什么？.md` 并进入下一节点
+  - 已理解 Citation 必须基于真实 Source Metadata，而不是让 LLM 自由生成文档名、页码或 URL
+  - 已理解 documentId / chunkId / page / section / url 需要从 Indexing 贯穿 Retrieval / Rerank / Context Builder，并掌握 Citation Mapping、Validation、Grounding 与权限边界
+- 🟡 Node 060：RAG 数据更新
+  - 已生成 `060-1 - RAG 数据更新到底怎么做？.md`
   - 当前状态：笔记已准备，待用户阅读、提问与确认理解
-  - 重点理解 source / documentId / chunkId / page / section / url 如何从 Indexing 一路保留到最终回答，以及 Application Citation Mapping、Citation Validation、Citation Grounding、权限与可追溯性
+  - 重点理解新增 / 修改 / 删除文档时 Chunk、Vector、Metadata、Keyword Index 的同步；Content Hash、Upsert、旧 Chunk 清理、Version / Index State、Embedding / Chunking 变更后的 Reindex，以及双索引切换与最终一致性
 
 ---
 
@@ -326,19 +330,27 @@ API 风格：OpenAI-compatible
 
 ## 下一步
 
-> **Node 059：Source Citation**
+> **Node 060：RAG 数据更新**
 
-先阅读 `notes/03-RAG/059-1 - Source Citation 到底是什么？.md`，重点理解 Citation 不是让 LLM 自己编一个文档名或 URL，而是依赖 Indexing 阶段就保存好的 source / documentId / chunkId / page / section / url 等真实 Metadata。
+先阅读 `notes/03-RAG/060-1 - RAG 数据更新到底怎么做？.md`，重点理解 RAG Index 是 Source 的派生数据：原始文档新增、修改或删除时，Chunk、Embedding Vector、Keyword Index、Metadata 与 Citation Mapping 都必须保持同步，否则会出现 Stale Chunk 和旧知识继续被召回。
 
-尤其要掌握：Retrieval 与 Rerank 过程中 Source Metadata 不能丢；Application 可以给最终 Chunk 分配 S1 / S2 等 Citation ID，由 LLM 在已提供 Source 中选择引用，再由 Application 校验并映射回真实来源。还要知道“有 Citation”不等于“Citation 真正支持 Claim”，Citation Grounding 仍需 Evaluation。
+尤其要掌握 Content Hash、Document-level Reindex、Incremental Update、Upsert 与旧 Chunk 删除的区别；Embedding Model 或 Chunking Strategy 更换通常意味着 Reindex。对于较大迁移，建立“Build New Index → Evaluation → Atomic Switch → Rollback”的可靠性思路，并用 sourceVersion / indexedVersion / status 管理最终一致性。
 
-Node 050 的 200 / 500 / 1000 Token 实验目前仍未执行，继续保留为待实践项。Node 059 理解后进入 Node 060「RAG 数据更新」。
+Node 050 的 200 / 500 / 1000 Token 实验目前仍未执行，继续保留为待实践项。Node 060 理解后进入 Node 061「RAG 权限」。
 
 Node 042 World Archive 暂缓但不取消；后续有项目动力时再回来继续 JSON 数据加载、第一个查询 Tool、Dispatcher 与 Agent Loop。
 
 ---
 
 ## 最近进度
+
+### 2026-12-15
+
+- 用户完成 Node 059「Source Citation」的理论学习并进入 Node 060「RAG 数据更新」
+- 已生成 `060-1 - RAG 数据更新到底怎么做？.md`，从新增、修改、删除、Embedding / Chunking 变更四类事件解释 RAG Index 生命周期
+- 重点讲解 Stale Chunk、Document-level Reindex / Incremental Update、Content Hash、Upsert 与旧 Chunk 清理、Soft / Hard Delete、Version / Status / Indexing State
+- 补充 Embedding Migration、双索引 / Blue-Green 切换、最终一致性、幂等 Indexing、Cache Invalidation、Index Freshness SLA 与 Evaluation 后再切换的工程思路
+- 当前学习状态切换为 Node 060；下一节点为 Node 061「RAG 权限」
 
 ### 2026-12-15
 
