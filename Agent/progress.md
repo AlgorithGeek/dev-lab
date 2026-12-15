@@ -17,8 +17,8 @@
 ```text
 状态：🟡 学习中
 阶段：Phase 3 / RAG（Phase 2 的 Node 042 项目暂缓，尚未完成）
-当前节点：Node 058 - Rerank
-当前笔记：050-1「Chunk Size 实验」方案已准备但尚未实际运行，当前按学习节奏暂缓实验；057-1「Multi Query 到底是什么？」已读完并进入下一节点；058-1「Rerank 到底是什么？」已生成，待阅读与理解；Node 042 World Archive 保留，后续有项目动力时继续
+当前节点：Node 059 - Source Citation
+当前笔记：050-1「Chunk Size 实验」方案已准备但尚未实际运行，当前按学习节奏暂缓实验；058-1「Rerank 到底是什么？」已读完并进入下一节点；059-1「Source Citation 到底是什么？」已生成，待阅读与理解；Node 042 World Archive 保留，后续有项目动力时继续
 
 主项目：projects/agent-learning-lab
 项目状态：保留为长期 Agent 实验项目
@@ -149,10 +149,14 @@ API 风格：OpenAI-compatible
   - 已读完 `057-1 - Multi Query 到底是什么？.md` 并进入下一节点
   - 已理解一个问题可以生成多个不同搜索角度的 Query，通过多路 Retrieval 提高 Recall
   - 已理解 Merge / Deduplicate、Query Drift、并行 Retrieval、Noise / Latency / Cost，以及 Multi Query 与 Hybrid Search / Fusion / Rerank 的组合关系
-- 🟡 Node 058：Rerank
-  - 已生成 `058-1 - Rerank 到底是什么？.md`
+- ✅ Node 058：Rerank
+  - 已读完 `058-1 - Rerank 到底是什么？.md` 并进入下一节点
+  - 已理解 Retrieval 面向海量数据快速召回、Rerank 面向少量候选精细排序，以及 Retrieve Top N → Rerank → Final Top K 的两阶段检索
+  - 已理解 Retrieval 更偏 Recall、Rerank 更偏 Precision；Reranker 无法救回未召回 Chunk，并掌握 Embedding / Cross-Encoder 直觉、Latency / Cost 与权限边界
+- 🟡 Node 059：Source Citation
+  - 已生成 `059-1 - Source Citation 到底是什么？.md`
   - 当前状态：笔记已准备，待用户阅读、提问与确认理解
-  - 重点理解 Retrieval 与 Rerank 的职责边界、Retrieve Top N → Rerank → Final Top K 的两阶段检索、Recall 与 Precision 的关系、Embedding / Cross-Encoder 直觉、Rerank 的成本与权限边界
+  - 重点理解 source / documentId / chunkId / page / section / url 如何从 Indexing 一路保留到最终回答，以及 Application Citation Mapping、Citation Validation、Citation Grounding、权限与可追溯性
 
 ---
 
@@ -322,19 +326,27 @@ API 风格：OpenAI-compatible
 
 ## 下一步
 
-> **Node 058：Rerank**
+> **Node 059：Source Citation**
 
-先阅读 `notes/03-RAG/058-1 - Rerank 到底是什么？.md`，重点理解 Retrieval 与 Rerank 是两阶段职责：Retrieval 面向海量数据快速召回候选，更偏 Recall；Rerank 面向少量候选做更精细的 Query-Chunk 相关性判断，更偏 Precision。
+先阅读 `notes/03-RAG/059-1 - Source Citation 到底是什么？.md`，重点理解 Citation 不是让 LLM 自己编一个文档名或 URL，而是依赖 Indexing 阶段就保存好的 source / documentId / chunkId / page / section / url 等真实 Metadata。
 
-尤其要掌握典型流程 `Retrieve Top 30 → Rerank → Top 5`，并记住 Reranker 只能重新排序已有候选，无法救回根本没被 Retrieval 召回的 Chunk。Embedding Model 与 Rerank Model 可以不同；Rerank 会增加延迟和成本，并且权限 Filter 必须在 Rerank 前就成立。
+尤其要掌握：Retrieval 与 Rerank 过程中 Source Metadata 不能丢；Application 可以给最终 Chunk 分配 S1 / S2 等 Citation ID，由 LLM 在已提供 Source 中选择引用，再由 Application 校验并映射回真实来源。还要知道“有 Citation”不等于“Citation 真正支持 Claim”，Citation Grounding 仍需 Evaluation。
 
-Node 050 的 200 / 500 / 1000 Token 实验目前仍未执行，继续保留为待实践项。Node 058 理解后进入 Node 059「Source Citation」。
+Node 050 的 200 / 500 / 1000 Token 实验目前仍未执行，继续保留为待实践项。Node 059 理解后进入 Node 060「RAG 数据更新」。
 
 Node 042 World Archive 暂缓但不取消；后续有项目动力时再回来继续 JSON 数据加载、第一个查询 Tool、Dispatcher 与 Agent Loop。
 
 ---
 
 ## 最近进度
+
+### 2026-12-15
+
+- 用户完成 Node 058「Rerank」的理论学习并进入 Node 059「Source Citation」
+- 已生成 `059-1 - Source Citation 到底是什么？.md`，重点解释 Citation 必须绑定真实 Source Metadata，而不是让 LLM 自由生成文档名、页码或 URL
+- 串联 documentId / chunkId / source / page / section / url 从 Indexing、Retrieval、Rerank、Context Builder 到最终 Citation Mapping 的完整追溯链路
+- 补充 Citation ID（S1 / S2）、Runtime Validation、Citation Grounding / Completeness、权限边界、用户可见字段白名单与 Debug / Evaluation 思路
+- 当前学习状态切换为 Node 059；下一节点为 Node 060「RAG 数据更新」
 
 ### 2026-12-15
 
