@@ -17,8 +17,8 @@
 ```text
 状态：🟡 学习中
 阶段：Phase 3 / RAG（Phase 2 的 Node 042 项目暂缓，尚未完成）
-当前节点：Node 055 - Hybrid Search
-当前笔记：050-1「Chunk Size 实验」方案已准备但尚未实际运行，当前按学习节奏暂缓实验；054-1「Keyword Search 到底是什么？」已读完并进入下一节点；055-1「Hybrid Search 到底是什么？」已生成，待阅读与理解；Node 042 World Archive 保留，后续有项目动力时继续
+当前节点：Node 056 - Query Rewrite
+当前笔记：050-1「Chunk Size 实验」方案已准备但尚未实际运行，当前按学习节奏暂缓实验；055-1「Hybrid Search 到底是什么？」已读完并进入下一节点；056-1「Query Rewrite 到底是什么？」已生成，待阅读与理解；Node 042 World Archive 保留，后续有项目动力时继续
 
 主项目：projects/agent-learning-lab
 项目状态：保留为长期 Agent 实验项目
@@ -137,10 +137,14 @@ API 风格：OpenAI-compatible
   - 已读完 `054-1 - Keyword Search 到底是什么？.md` 并进入下一节点
   - 已理解 Vector Search 负责语义匹配，Keyword Search / BM25 负责词面匹配，两者是互补关系
   - 已理解 TF / IDF / BM25 的应用工程直觉、Inverted Index 的基本作用，以及错误码、ID、API 名、字段名、专有名词等精确 Token 为什么更适合关键词检索
-- 🟡 Node 055：Hybrid Search
-  - 已生成 `055-1 - Hybrid Search 到底是什么？.md`
+- ✅ Node 055：Hybrid Search
+  - 已读完 `055-1 - Hybrid Search 到底是什么？.md` 并进入下一节点
+  - 已理解 Vector Search + BM25 的多路召回、去重与 Fusion，以及 Semantic Signal / Lexical Signal 的互补关系
+  - 已理解不同 Retrieval 的原始 Score 通常不能直接比较，Score Fusion 往往需要 Normalization，Rank Fusion / RRF 更关注排名；并区分 Hybrid Search 与 Rerank 的职责
+- 🟡 Node 056：Query Rewrite
+  - 已生成 `056-1 - Query Rewrite 到底是什么？.md`
   - 当前状态：笔记已准备，待用户阅读、提问与确认理解
-  - 重点理解 Vector Search + BM25 的多路召回、去重与 Fusion，以及 Score Fusion / Normalization、Rank Fusion / RRF、Hybrid Search 与 Rerank 的区别和 Evaluation 边界
+  - 重点理解 User Query 与 Retrieval Query 可以不同，多轮对话中的省略 / 指代如何改写成 Standalone Query，以及 Rewrite 不能编造事实、与 Metadata Filter / Multi Query / Rerank 的职责边界
 
 ---
 
@@ -310,19 +314,27 @@ API 风格：OpenAI-compatible
 
 ## 下一步
 
-> **Node 055：Hybrid Search**
+> **Node 056：Query Rewrite**
 
-先阅读 `notes/03-RAG/055-1 - Hybrid Search 到底是什么？.md`，重点理解 Hybrid Search 不是简单地“把两边结果拼起来”，而是让 Vector Search 与 BM25 分别召回候选，再经过去重与 Fusion 形成统一 Ranking。
+先阅读 `notes/03-RAG/056-1 - Query Rewrite 到底是什么？.md`，重点理解 User Query 不一定适合直接检索：多轮对话中的“那昨天呢？ / Meta 呢？ / 它呢？”需要结合必要 Chat History 改写成独立、明确、可直接 Retrieval 的 Standalone Query。
 
-当前只掌握工程直觉：不同 Retrieval 的原始 Score 通常不能直接比较；Score Fusion 往往需要 Normalization，Rank Fusion 更关注排名；RRF 是经典的 Rank Fusion 方法。还要区分 Hybrid Search 与 Rerank：前者负责多路召回和融合，后者负责对候选做更精细的重排序。
+尤其要记住：Rewrite 的目标是提升 Searchability，不是改变用户意图；可以补上下文，但不能编造不存在的 campaignId、版本、实体等事实。还要区分 Query Rewrite 与 Metadata Filter：前者改搜索文本，后者负责结构化范围与权限约束。
 
-Node 050 的 200 / 500 / 1000 Token 实验目前仍未执行，继续保留为待实践项。Node 055 理解后进入 Node 056「Query Rewrite」。
+Node 050 的 200 / 500 / 1000 Token 实验目前仍未执行，继续保留为待实践项。Node 056 理解后进入 Node 057「Multi Query」。
 
 Node 042 World Archive 暂缓但不取消；后续有项目动力时再回来继续 JSON 数据加载、第一个查询 Tool、Dispatcher 与 Agent Loop。
 
 ---
 
 ## 最近进度
+
+### 2026-12-15
+
+- 用户完成 Node 055「Hybrid Search」的理论学习并进入 Node 056「Query Rewrite」
+- 已生成 `056-1 - Query Rewrite 到底是什么？.md`，重点解释 User Query 与 Retrieval Query 可以不同，以及多轮对话中的省略、指代、承接为什么需要先改写
+- 引入 Standalone Query、必要 Chat History、Alias / 术语规范化、Rewrite Gate 等应用工程概念，并强调 Rewrite 只能补上下文、不能编造未知事实
+- 明确区分 Query Rewrite、Metadata Filter、Multi Query 与 Rerank 的职责；补充 Original Query / Rewritten Query 日志与 Rewrite Evaluation 的 Debug 思路
+- 当前学习状态切换为 Node 056；下一节点为 Node 057「Multi Query」
 
 ### 2026-12-15
 
