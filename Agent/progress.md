@@ -17,8 +17,8 @@
 ```text
 状态：🟡 学习中
 阶段：Phase 4 / Memory / Context / State
-当前节点：Node 065 - Short-term Memory
-当前笔记：064-1、065-1 已重写，待阅读与理解。Node 062 待确认理解，Node 063 RAG 项目暂缓。Node 050 实验和 Node 042 World Archive 仍保留。
+当前节点：Node 066 - Token Window Memory
+当前笔记：066-1 已生成，待阅读与理解；064-1、065-1 阅读情况待确认。Node 062 待确认理解，Node 063 RAG 项目暂缓。Node 050 实验和 Node 042 World Archive 仍保留。
 
 主项目：projects/agent-learning-lab
 项目状态：保留为长期 Agent 实验项目
@@ -179,7 +179,10 @@ API 风格：OpenAI-compatible
   - 待阅读与理解，追踪预算校验方案从历史记录到本轮输入的路径，区分 Memory、Context 和 State
 - 🟡 Node 065：Short-term Memory
   - 已重写 [065-1 - Short-term Memory 如何保留最近 N 条消息？.md](notes/04-Memory-Context-State/065-1%20-%20Short-term%20Memory%20如何保留最近%20N%20条消息？.md)
-  - 待阅读与理解，重点掌握最近 N 条历史消息的选择、当前输入去重和工具调用配对
+  - 阅读情况待确认，重点掌握最近 N 条历史消息的选择、当前输入去重和工具调用配对
+- 🟡 Node 066：Token Window Memory
+  - 已生成 [066-1 - Token Window Memory 到底怎么做？.md](notes/04-Memory-Context-State/066-1%20-%20Token%20Window%20Memory%20%E5%88%B0%E5%BA%95%E6%80%8E%E4%B9%88%E5%81%9A%EF%BC%9F.md)
+  - 待阅读与理解，重点掌握 Token 预算拆分、完整交互组的选择、最终请求成本核算与超限处理
 
 ---
 
@@ -349,9 +352,9 @@ API 风格：OpenAI-compatible
 
 ## 下一步
 
-> **Node 065：Short-term Memory**
+> **Node 066：Token Window Memory**
 
-结合 064-1 和 065-1 的预算校验案例，手算最近 4、3、2 条消息分别保留了什么，解释为什么模型能复述方案也不代表它看到了只读要求。理解后进入 Node 066「Token Window Memory」。
+阅读 066-1，手算示例中 8,192 Token 上限下的历史预算，解释 3,500 与 3,600 两种预算为何保留不同的交互组，掌握基础输入超限和最新历史组超限的区别。理解后进入 Node 067「Summary Memory」。
 
 Node 042 项目、Node 050 实验与 Node 063 项目暂缓，Node 062 笔记仍待确认理解。
 
@@ -360,6 +363,8 @@ Node 042 项目、Node 050 实验与 Node 063 项目暂缓，Node 062 笔记仍�
 ## 最近进度
 
 ### 2026-12-24
+
+- 进入 Node 066，生成 066-1，延续 Java 编程助手排查预算校验案例。Java 21 实验使用模拟 Token 成本，通过 4,101 种预算下的连续历史后缀对照检查与预算边界检查；未调用模型，阅读进度待确认。
 
 - 重写 064-1 与 065-1，以 Java 编程助手排查预算校验为主线。两个 Java 21 示例已重新运行，验证输入组装和滑动窗口，未调用模型。阅读进度待确认。
 
