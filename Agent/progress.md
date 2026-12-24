@@ -17,8 +17,8 @@
 ```text
 状态：🟡 学习中
 阶段：Phase 4 / Memory / Context / State
-当前节点：Node 064 - History 与 Memory
-当前笔记：064-1 已生成，待阅读与理解。Node 062 待确认理解，Node 063 RAG 项目暂缓。Node 050 实验和 Node 042 World Archive 仍保留。
+当前节点：Node 065 - Short-term Memory
+当前笔记：065-1 已生成，待阅读与理解。064-1 阅读情况待确认。Node 062 待确认理解，Node 063 RAG 项目暂缓。Node 050 实验和 Node 042 World Archive 仍保留。
 
 主项目：projects/agent-learning-lab
 项目状态：保留为长期 Agent 实验项目
@@ -176,7 +176,10 @@ API 风格：OpenAI-compatible
 
 - 🟡 Node 064：History 与 Memory
   - 已生成 [064-1 - History 与 Memory 到底有什么区别？.md](notes/04-Memory-Context-State/064-1%20-%20History%20与%20Memory%20到底有什么区别？.md)
-  - 待阅读与理解，重点区分历史记录、可复用的记忆、本轮上下文和任务状态
+  - 阅读情况待确认，重点区分历史记录、可复用的记忆、本轮上下文和任务状态
+- 🟡 Node 065：Short-term Memory
+  - 已生成 [065-1 - Short-term Memory 如何保留最近 N 条消息？.md](notes/04-Memory-Context-State/065-1%20-%20Short-term%20Memory%20如何保留最近%20N%20条消息？.md)
+  - 待阅读与理解，重点掌握最近 N 条历史消息的选择、当前输入去重和工具调用配对
 
 ---
 
@@ -346,9 +349,9 @@ API 风格：OpenAI-compatible
 
 ## 下一步
 
-> **Node 064：History 与 Memory**
+> **Node 065：Short-term Memory**
 
-阅读 064-1，试着解释为什么同一个会话保存了四条消息，模型却可能不知道“第二个”指什么。理解后进入 Node 065「Short-term Memory」。
+阅读 065-1，手算窗口滑动过程，解释为什么助手回复“可以”后第二道题就滑出了窗口。理解后进入 Node 066「Token Window Memory」。
 
 Node 042 项目、Node 050 实验与 Node 063 项目暂缓，Node 062 笔记仍待确认理解。
 
@@ -357,6 +360,8 @@ Node 042 项目、Node 050 实验与 Node 063 项目暂缓，Node 062 笔记仍�
 ## 最近进度
 
 ### 2026-12-24
+
+- 进入 Node 065，生成 065-1。Java 21 示例已通过 9 种窗口大小下的 54 次写入检查。
 
 - 暂缓 Node 063 RAG 项目，进入 Phase 4，生成 064-1。Java 21 示例已验证四组上下文选择结果，阅读进度待确认。
 
