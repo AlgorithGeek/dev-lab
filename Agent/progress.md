@@ -16,14 +16,14 @@
 
 ```text
 状态：🟡 学习中
-阶段：Phase 3 / RAG（Phase 2 的 Node 042 项目暂缓，尚未完成）
-当前节点：Node 062 - RAG Evaluation
-当前笔记：050-1「Chunk Size 实验」方案已准备但尚未实际运行，当前按学习节奏暂缓实验；061-1「RAG 权限到底怎么做？」已读完并进入下一节点；062-1「RAG Evaluation 到底怎么做？」已生成，待阅读与理解；Node 042 World Archive 保留，后续有项目动力时继续
+阶段：Phase 4 / Memory / Context / State
+当前节点：Node 064 - History 与 Memory
+当前笔记：064-1 已生成，待阅读与理解。Node 062 待确认理解，Node 063 RAG 项目暂缓。Node 050 实验和 Node 042 World Archive 仍保留。
 
 主项目：projects/agent-learning-lab
 项目状态：保留为长期 Agent 实验项目
 
-当前阶段项目：projects/world-archive
+暂缓项目：projects/world-archive
 项目状态：最小 Maven CLI 骨架；JSON 示例数据已准备，Tool 与 Agent Loop 留待共同学习实现
 
 阶段项目：projects/smart-text-analyzer
@@ -169,6 +169,14 @@ API 风格：OpenAI-compatible
   - 已生成 `062-1 - RAG Evaluation 到底怎么做？.md`
   - 当前状态：笔记已准备，待用户阅读、提问与确认理解
   - 重点理解固定 Evaluation Set、Retrieval / Answer 分层评估、Hit@K / Recall / Precision / Rank 的工程直觉，以及 Groundedness、Citation、Permission、Latency / Cost 和 Regression Case
+
+- ⏸️ Node 063：Company Knowledge Assistant（RAG 项目暂缓，未完成）
+
+### Phase 4：Memory / Context / State
+
+- 🟡 Node 064：History 与 Memory
+  - 已生成 [064-1 - History 与 Memory 到底有什么区别？.md](notes/04-Memory-Context-State/064-1%20-%20History%20与%20Memory%20到底有什么区别？.md)
+  - 待阅读与理解，重点区分历史记录、可复用的记忆、本轮上下文和任务状态
 
 ---
 
@@ -338,19 +346,20 @@ API 风格：OpenAI-compatible
 
 ## 下一步
 
-> **Node 062：RAG Evaluation**
+> **Node 064：History 与 Memory**
 
-先阅读 `notes/03-RAG/062-1 - RAG Evaluation 到底怎么做？.md`，重点建立“先评 Retrieval，再评 Answer”的分层思维：Retrieval 先看 Expected Document / Chunk 有没有进入 Top K、排第几，再看最终答案的 Correctness / Groundedness / Citation 是否可靠。
+阅读 064-1，试着解释为什么同一个会话保存了四条消息，模型却可能不知道“第二个”指什么。理解后进入 Node 065「Short-term Memory」。
 
-尤其要掌握固定 Evaluation Set、Hit@K / Recall / Precision / Expected Rank 的工程直觉，以及每个真实失败 Case 都应该沉淀为 Regression Case；Permission Evaluation 要直接断言 Forbidden Chunk 永不进入 Retrieval Result。Latency / Cost 也属于系统质量的一部分。
-
-Node 050 的 200 / 500 / 1000 Token 实验目前仍未执行，继续保留为待实践项。Node 062 理解后进入 Node 063「Company Knowledge Assistant」RAG 项目，先做最小完整 Vertical Slice，再决定是否加入 Hybrid / Rerank / Rewrite 等高级能力。
-
-Node 042 World Archive 暂缓但不取消；后续有项目动力时再回来继续 JSON 数据加载、第一个查询 Tool、Dispatcher 与 Agent Loop。
+Node 042 项目、Node 050 实验与 Node 063 项目暂缓，Node 062 笔记仍待确认理解。
 
 ---
 
 ## 最近进度
+
+### 2026-12-24
+
+- 暂缓 Node 063 RAG 项目，进入 Phase 4，生成 064-1。Java 21 示例已验证四组上下文选择结果，阅读进度待确认。
+
 
 ### 2026-12-15
 
