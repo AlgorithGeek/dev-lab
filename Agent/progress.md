@@ -17,8 +17,8 @@
 ```text
 状态：🟡 学习中
 阶段：Phase 4 / Memory / Context / State
-当前节点：Node 070 - Episodic Memory
-当前笔记：070-1 已生成，待阅读与理解；069-1 阅读情况待确认；068-1 阅读情况待确认；067-1 阅读情况待确认；064-1、065-1 已再次重写，064-1～066-1 阅读情况待确认。Node 062 待确认理解，Node 063 RAG 项目暂缓。Node 050 实验和 Node 042 World Archive 仍保留。
+当前节点：Node 071 - Working Memory
+当前笔记：071-1 已生成，待阅读与理解；070-1 阅读情况待确认；069-1 阅读情况待确认；068-1 阅读情况待确认；067-1 阅读情况待确认；064-1、065-1 已再次重写，064-1～066-1 阅读情况待确认。Node 062 待确认理解，Node 063 RAG 项目暂缓。Node 050 实验和 Node 042 World Archive 仍保留。
 
 主项目：projects/agent-learning-lab
 项目状态：保留为长期 Agent 实验项目
@@ -199,6 +199,10 @@ API 风格：OpenAI-compatible
   - 已生成 [070-1 - Episodic Memory 到底是什么？.md](notes/04-Memory-Context-State/070-1%20-%20Episodic%20Memory%20%E5%88%B0%E5%BA%95%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9F.md)
   - 待阅读与理解；重点掌握历史事件与当前状态的区别、事件来源、时间区间、执行结果不确定性、operationId 与 eventId、权限及历史审批边界。Java 21 示例实际运行，12 项本地检查通过，未调用真实模型或平台。
 
+- 🟡 Node 071：Working Memory
+  - 已生成 [071-1 - Working Memory 到底是什么？.md](notes/04-Memory-Context-State/071-1%20-%20Working%20Memory%20%E5%88%B0%E5%BA%95%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9F.md)
+  - 待读与理解；重点掌握任务工作信息与消息窗口、Context、Agent State 的区别，任务隔离、可信观察更新、未知结果与零值、结果关联、任务结束后的记忆生命周期。Java 21 示例实际运行，15 项检查通过，未调用真实模型、数据库或广告平台。
+
 ---
 
 ## 当前实践
@@ -367,9 +371,9 @@ API 风格：OpenAI-compatible
 
 ## 下一步
 
-> **Node 070：Episodic Memory**
+> **Node 071：Working Memory**
 
-阅读 070-1，手推一次暂停、恢复与跨 Session 查询的过程，理解历史事件和当前业务状态的区别，区分 REQUESTED / CONFIRMED / REJECTED / OUTCOME_UNKNOWN，理解事件时间、写入时间、事件去重及权限边界。下一理论节点为 Node 071「Working Memory」。Node 064～069 的阅读与理解情况仍待确认。
+阅读 071-1，手推 CPA 异常分析任务中目标、约束、昨日与前日指标逐步更新的过程，解释为什么任务级 Working Memory 不等于近期消息或本轮 Context，并理解结果关联、任务隔离、失败和零值、任务结束时的归档与清理。下一理论节点为 Node 072「Agent State」。Node 064～070 的阅读与理解情况仍待确认。
 
 Node 042 项目、Node 050 实验与 Node 063 项目暂缓，Node 062 笔记仍待确认理解。
 
@@ -378,6 +382,8 @@ Node 042 项目、Node 050 实验与 Node 063 项目暂缓，Node 062 笔记仍�
 ## 最近进度
 
 ### 2026-12-25
+
+- 进入 Node 071，生成 071-1，以 CPA 异常分析的多步执行及同一 Session 中的任务隔离为例讲解 Working Memory。Java 21 单文件示例实际运行，15 项检查通过；未调用真实模型、数据库或广告平台，用户阅读情况待确认。
 
 - 进入 Node 070，生成 070-1，以 Campaign 暂停、恢复和跨 Session 历史查询为例讲解 Episodic Memory。Java 21 单文件示例实际运行，12 项检查通过；未调用真实模型、数据库或广告平台，用户阅读情况待确认。
 
