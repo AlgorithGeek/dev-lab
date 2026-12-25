@@ -17,8 +17,8 @@
 ```text
 状态：🟡 学习中
 阶段：Phase 4 / Memory / Context / State
-当前节点：Node 071 - Working Memory
-当前笔记：071-1 已生成，待阅读与理解；070-1 阅读情况待确认；069-1 阅读情况待确认；068-1 阅读情况待确认；067-1 阅读情况待确认；064-1、065-1 已再次重写，064-1～066-1 阅读情况待确认。Node 062 待确认理解，Node 063 RAG 项目暂缓。Node 050 实验和 Node 042 World Archive 仍保留。
+当前节点：Node 072 - Agent State
+当前笔记：072-1 已生成，待阅读与理解；071-1 阅读情况待确认；070-1 阅读情况待确认；069-1 阅读情况待确认；068-1 阅读情况待确认；067-1 阅读情况待确认；064-1、065-1 已再次重写，064-1～066-1 阅读情况待确认。Node 062 待确认理解，Node 063 RAG 项目暂缓。Node 050 实验和 Node 042 World Archive 仍保留。
 
 主项目：projects/agent-learning-lab
 项目状态：保留为长期 Agent 实验项目
@@ -203,6 +203,10 @@ API 风格：OpenAI-compatible
   - 已生成 [071-1 - Working Memory 到底是什么？.md](notes/04-Memory-Context-State/071-1%20-%20Working%20Memory%20%E5%88%B0%E5%BA%95%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9F.md)
   - 待读与理解；重点掌握任务工作信息与消息窗口、Context、Agent State 的区别，任务隔离、可信观察更新、未知结果与零值、结果关联、任务结束后的记忆生命周期。Java 21 示例实际运行，15 项检查通过，未调用真实模型、数据库或广告平台。
 
+- 🟡 Node 072：Agent State
+  - 已生成 [072-1 - Agent State 到底是什么？.md](notes/04-Memory-Context-State/072-1%20-%20Agent%20State%20%E5%88%B0%E5%BA%95%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9F.md)
+  - 待阅读与理解；重点掌握任务状态与步骤、状态转换、工具请求关联、尝试次数、终止条件及 Agent State / Working Memory / Context / Agent Loop 的关系。Java 21 示例实际运行，21 项检查通过；未调用真实模型、数据库或广告平台。
+
 ---
 
 ## 当前实践
@@ -371,9 +375,9 @@ API 风格：OpenAI-compatible
 
 ## 下一步
 
-> **Node 071：Working Memory**
+> **Node 072：Agent State**
 
-阅读 071-1，手推 CPA 异常分析任务中目标、约束、昨日与前日指标逐步更新的过程，解释为什么任务级 Working Memory 不等于近期消息或本轮 Context，并理解结果关联、任务隔离、失败和零值、任务结束时的归档与清理。下一理论节点为 Node 072「Agent State」。Node 064～070 的阅读与理解情况仍待确认。
+阅读 072-1，手推 CPA 分析任务从 READY、WAITING_TOOL、重试到 COMPLETED 的状态变化，理解失败、取消、迟到响应、任务终止条件以及模型决策与应用状态维护的边界。下一理论节点为 Node 073「State Persistence」。Node 064～071 的阅读与理解情况仍待确认。
 
 Node 042 项目、Node 050 实验与 Node 063 项目暂缓，Node 062 笔记仍待确认理解。
 
@@ -382,6 +386,8 @@ Node 042 项目、Node 050 实验与 Node 063 项目暂缓，Node 062 笔记仍�
 ## 最近进度
 
 ### 2026-12-25
+
+- 进入 Node 072，生成 072-1，沿用 CPA 分析案例讲解 Agent State 的字段设计、状态推进、工具结果关联、尝试上限和完成条件。Java 21 单文件示例实际运行，21 项检查通过；未调用真实模型、数据库或广告平台，用户阅读情况待确认。
 
 - 进入 Node 071，生成 071-1，以 CPA 异常分析的多步执行及同一 Session 中的任务隔离为例讲解 Working Memory。Java 21 单文件示例实际运行，15 项检查通过；未调用真实模型、数据库或广告平台，用户阅读情况待确认。
 
