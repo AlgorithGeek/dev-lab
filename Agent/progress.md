@@ -17,8 +17,8 @@
 ```text
 状态：🟡 学习中
 阶段：Phase 4 / Memory / Context / State
-当前节点：Node 069 - Semantic Memory
-当前笔记：069-1 已生成，待阅读与理解；068-1 阅读情况待确认；067-1 阅读情况待确认；064-1、065-1 已再次重写，064-1～066-1 阅读情况待确认。Node 062 待确认理解，Node 063 RAG 项目暂缓。Node 050 实验和 Node 042 World Archive 仍保留。
+当前节点：Node 070 - Episodic Memory
+当前笔记：070-1 已生成，待阅读与理解；069-1 阅读情况待确认；068-1 阅读情况待确认；067-1 阅读情况待确认；064-1、065-1 已再次重写，064-1～066-1 阅读情况待确认。Node 062 待确认理解，Node 063 RAG 项目暂缓。Node 050 实验和 Node 042 World Archive 仍保留。
 
 主项目：projects/agent-learning-lab
 项目状态：保留为长期 Agent 实验项目
@@ -195,6 +195,10 @@ API 风格：OpenAI-compatible
   - 已生成 [069-1 - Semantic Memory 到底是什么？.md](notes/04-Memory-Context-State/069-1%20-%20Semantic%20Memory%20到底是什么？.md)
   - 待阅读与理解；重点掌握事实建模、来源、作用范围、冲突与时效，以及与 Semantic Search 的区别。Java 示例尚未运行。
 
+- 🟡 Node 070：Episodic Memory
+  - 已生成 [070-1 - Episodic Memory 到底是什么？.md](notes/04-Memory-Context-State/070-1%20-%20Episodic%20Memory%20%E5%88%B0%E5%BA%95%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9F.md)
+  - 待阅读与理解；重点掌握历史事件与当前状态的区别、事件来源、时间区间、执行结果不确定性、operationId 与 eventId、权限及历史审批边界。Java 21 示例实际运行，12 项本地检查通过，未调用真实模型或平台。
+
 ---
 
 ## 当前实践
@@ -363,9 +367,9 @@ API 风格：OpenAI-compatible
 
 ## 下一步
 
-> **Node 067：Summary Memory**
+> **Node 070：Episodic Memory**
 
-阅读 067-1，理解为什么在 3,500 Token 的历史预算下可以组合旧摘要和最近原文，手推两次滚动摘要更新，解释为什么更新失败后旧快照与覆盖边界必须保持一致，以及如何区分猜测、验证事实和任务状态。理解后进入 Node 068「Long-term Memory」。
+阅读 070-1，手推一次暂停、恢复与跨 Session 查询的过程，理解历史事件和当前业务状态的区别，区分 REQUESTED / CONFIRMED / REJECTED / OUTCOME_UNKNOWN，理解事件时间、写入时间、事件去重及权限边界。下一理论节点为 Node 071「Working Memory」。Node 064～069 的阅读与理解情况仍待确认。
 
 Node 042 项目、Node 050 实验与 Node 063 项目暂缓，Node 062 笔记仍待确认理解。
 
@@ -374,6 +378,10 @@ Node 042 项目、Node 050 实验与 Node 063 项目暂缓，Node 062 笔记仍�
 ## 最近进度
 
 ### 2026-12-25
+
+- 进入 Node 070，生成 070-1，以 Campaign 暂停、恢复和跨 Session 历史查询为例讲解 Episodic Memory。Java 21 单文件示例实际运行，12 项检查通过；未调用真实模型、数据库或广告平台，用户阅读情况待确认。
+
+- 已生成 Node 068「Long-term Memory」和 Node 069「Semantic Memory」笔记，分别讲解跨会话记忆与可复用事实的组织方式。两节 Java 示例尚未运行，阅读情况待确认。
 
 - 再次重写 064-1、065-1，延续 066-1、067-1 的教学设计，补充跨请求记忆、History / Memory / Context / State 的职责、消息生命周期、会话隔离、工具交互分组等内容。Java 21 示例已重新运行，输入组装与权限检查、54 次消息后缀及完整组边界检查通过。未调用模型；保持当前节点 Node 067，阅读情况待确认。
 
