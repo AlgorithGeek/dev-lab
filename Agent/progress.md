@@ -17,8 +17,8 @@
 ```text
 状态：🟡 学习中
 阶段：Phase 4 / Memory / Context / State
-当前节点：Node 067 - Summary Memory
-当前笔记：067-1 已生成，待阅读与理解；064-1、065-1 已再次重写，064-1～066-1 阅读情况待确认。Node 062 待确认理解，Node 063 RAG 项目暂缓。Node 050 实验和 Node 042 World Archive 仍保留。
+当前节点：Node 068 - Long-term Memory
+当前笔记：068-1 已生成，待阅读与理解；067-1 阅读情况待确认；064-1、065-1 已再次重写，064-1～066-1 阅读情况待确认。Node 062 待确认理解，Node 063 RAG 项目暂缓。Node 050 实验和 Node 042 World Archive 仍保留。
 
 主项目：projects/agent-learning-lab
 项目状态：保留为长期 Agent 实验项目
@@ -186,6 +186,10 @@ API 风格：OpenAI-compatible
 - 🟡 Node 067：Summary Memory
   - 已生成 [067-1 - Summary Memory 到底怎么做？.md](notes/04-Memory-Context-State/067-1%20-%20Summary%20Memory%20%E5%88%B0%E5%BA%95%E6%80%8E%E4%B9%88%E5%81%9A%EF%BC%9F.md)
   - 待阅读与理解，重点掌握摘要与近期原文组合、摘要覆盖边界、滚动更新、证据保留和信息漂移处理
+
+- 🟡 Node 068：Long-term Memory
+  - 已生成 [068-1 - Long-term Memory 到底是什么？.md](notes/04-Memory-Context-State/068-1%20-%20Long-term%20Memory%20到底是什么？.md)
+  - 待阅读与理解；重点掌握跨会话记忆、写入与取回、作用范围、更新及隔离。Java 示例尚未运行。
 
 ---
 
