@@ -18,7 +18,7 @@
 状态：🟡 学习中
 阶段：Phase 4 / Memory / Context / State
 当前节点：Node 067 - Summary Memory
-当前笔记：067-1 已生成，待阅读与理解；064-1～066-1 阅读情况待确认。Node 062 待确认理解，Node 063 RAG 项目暂缓。Node 050 实验和 Node 042 World Archive 仍保留。
+当前笔记：067-1 已生成，待阅读与理解；064-1、065-1 已再次重写，064-1～066-1 阅读情况待确认。Node 062 待确认理解，Node 063 RAG 项目暂缓。Node 050 实验和 Node 042 World Archive 仍保留。
 
 主项目：projects/agent-learning-lab
 项目状态：保留为长期 Agent 实验项目
@@ -175,11 +175,11 @@ API 风格：OpenAI-compatible
 ### Phase 4：Memory / Context / State
 
 - 🟡 Node 064：History 与 Memory
-  - 已重写 [064-1 - History 与 Memory 到底有什么区别？.md](notes/04-Memory-Context-State/064-1%20-%20History%20与%20Memory%20到底有什么区别？.md)
-  - 待阅读与理解，追踪预算校验方案从历史记录到本轮输入的路径，区分 Memory、Context 和 State
+  - 已再次重写 [064-1 - History 与 Memory 到底有什么区别？.md](notes/04-Memory-Context-State/064-1%20-%20History%20与%20Memory%20到底有什么区别？.md)
+  - 待阅读与理解，追踪跨请求的历史存储与记忆取回、输入组装及执行状态，掌握会话和权限隔离
 - 🟡 Node 065：Short-term Memory
-  - 已重写 [065-1 - Short-term Memory 如何保留最近 N 条消息？.md](notes/04-Memory-Context-State/065-1%20-%20Short-term%20Memory%20如何保留最近%20N%20条消息？.md)
-  - 阅读情况待确认，重点掌握最近 N 条历史消息的选择、当前输入去重和工具调用配对
+  - 已再次重写 [065-1 - Short-term Memory 如何保留最近 N 条消息？.md](notes/04-Memory-Context-State/065-1%20-%20Short-term%20Memory%20如何保留最近%20N%20条消息？.md)
+  - 待阅读与理解，重点掌握短期记忆作用范围、消息窗口滑动、数据库与队列方案、重试及完整工具交互边界
 - 🟡 Node 066：Token Window Memory
   - 已生成 [066-1 - Token Window Memory 到底怎么做？.md](notes/04-Memory-Context-State/066-1%20-%20Token%20Window%20Memory%20%E5%88%B0%E5%BA%95%E6%80%8E%E4%B9%88%E5%81%9A%EF%BC%9F.md)
   - 阅读情况待确认，重点掌握 Token 预算拆分、完整交互组的选择、最终请求成本核算与超限处理
@@ -366,6 +366,8 @@ Node 042 项目、Node 050 实验与 Node 063 项目暂缓，Node 062 笔记仍�
 ## 最近进度
 
 ### 2026-12-25
+
+- 再次重写 064-1、065-1，延续 066-1、067-1 的教学设计，补充跨请求记忆、History / Memory / Context / State 的职责、消息生命周期、会话隔离、工具交互分组等内容。Java 21 示例已重新运行，输入组装与权限检查、54 次消息后缀及完整组边界检查通过。未调用模型；保持当前节点 Node 067，阅读情况待确认。
 
 - 进入 Node 067，生成 067-1，延续预算校验案例，讲解摘要内容、触发阈值、滚动更新、信息漂移与评估。Java 21 模拟实验已运行，通过覆盖范围、事实更正、调用失败、非法边界和旧版本提交检查；未调用真实模型，阅读进度待确认。
 
