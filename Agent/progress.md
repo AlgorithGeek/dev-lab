@@ -17,8 +17,8 @@
 ```text
 状态：🟡 学习中
 阶段：Phase 4 / Memory / Context / State
-当前节点：Node 072 - Agent State
-当前笔记：072-1 已生成，待阅读与理解；071-1 阅读情况待确认；070-1 阅读情况待确认；069-1 阅读情况待确认；068-1 阅读情况待确认；067-1 阅读情况待确认；064-1、065-1 已再次重写，064-1～066-1 阅读情况待确认。Node 062 待确认理解，Node 063 RAG 项目暂缓。Node 050 实验和 Node 042 World Archive 仍保留。
+当前节点：Node 073 - State Persistence
+当前笔记：073-1 已生成，待阅读与理解；072-1 阅读情况待确认；071-1 阅读情况待确认；070-1 阅读情况待确认；069-1 阅读情况待确认；068-1 阅读情况待确认；067-1 阅读情况待确认；064-1、065-1 已再次重写，064-1～066-1 阅读情况待确认。Node 062 待确认理解，Node 063 RAG 项目暂缓。Node 050 实验和 Node 042 World Archive 仍保留。
 
 主项目：projects/agent-learning-lab
 项目状态：保留为长期 Agent 实验项目
@@ -207,6 +207,10 @@ API 风格：OpenAI-compatible
   - 已生成 [072-1 - Agent State 到底是什么？.md](notes/04-Memory-Context-State/072-1%20-%20Agent%20State%20%E5%88%B0%E5%BA%95%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9F.md)
   - 待阅读与理解；重点掌握任务状态与步骤、状态转换、工具请求关联、尝试次数、终止条件及 Agent State / Working Memory / Context / Agent Loop 的关系。Java 21 示例实际运行，21 项检查通过；未调用真实模型、数据库或广告平台。
 
+- 🟡 Node 073：State Persistence
+  - 已生成 [073-1 - State Persistence 到底怎么做？.md](notes/04-Memory-Context-State/073-1%20-%20State%20Persistence%20%E5%88%B0%E5%BA%95%E6%80%8E%E4%B9%88%E5%81%9A%EF%BC%9F.md)
+  - 待阅读与理解；重点掌握 Checkpoint、恢复语义、外部操作与状态写入的故障窗口、任务重试与幂等、MySQL / Redis 存储选择及并发边界。Java 21 多进程文件实验已运行，四种恢复流程与三种异常快照拒绝验证通过；未接真实数据库、模型或广告平台，未测试断电和分布式故障。
+
 ---
 
 ## 当前实践
@@ -375,9 +379,9 @@ API 风格：OpenAI-compatible
 
 ## 下一步
 
-> **Node 072：Agent State**
+> **Node 073：State Persistence**
 
-阅读 072-1，手推 CPA 分析任务从 READY、WAITING_TOOL、重试到 COMPLETED 的状态变化，理解失败、取消、迟到响应、任务终止条件以及模型决策与应用状态维护的边界。下一理论节点为 Node 073「State Persistence」。Node 064～071 的阅读与理解情况仍待确认。
+阅读 073-1，手推 CPA 分析任务在查询前后分别持久化检查点、进程退出、重新加载及恢复的过程，重点理解未确认工具操作的故障窗口、重试与幂等的区别、终止状态和结果一致性、MySQL / Redis 与并发更新边界。下一理论节点为 Node 074「State Version」。Node 064～072 的阅读与理解情况仍待确认。
 
 Node 042 项目、Node 050 实验与 Node 063 项目暂缓，Node 062 笔记仍待确认理解。
 
@@ -386,6 +390,8 @@ Node 042 项目、Node 050 实验与 Node 063 项目暂缓，Node 062 笔记仍�
 ## 最近进度
 
 ### 2026-12-25
+
+- 进入 Node 073，生成 073-1，沿用 CPA 分析案例讲解 State Persistence、Checkpoint、恢复与工具故障窗口。Java 21 文件持久化示例在多个独立进程中运行，四种恢复流程和三种异常快照拒绝验证通过；未接真实模型、数据库或广告平台，用户阅读情况待确认。
 
 - 进入 Node 072，生成 072-1，沿用 CPA 分析案例讲解 Agent State 的字段设计、状态推进、工具结果关联、尝试上限和完成条件。Java 21 单文件示例实际运行，21 项检查通过；未调用真实模型、数据库或广告平台，用户阅读情况待确认。
 
